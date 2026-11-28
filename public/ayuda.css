@@ -1,0 +1,36 @@
+
+body {
+  margin: 0;
+  padding: 32px 18px;
+  background: #090f0f;
+  color: #ded9c7;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+}
+
+h1,
+h2 {
+  color: #c6a36a;
+}
+
+section {
+  margin-bottom: 20px;
+  padding: 24px;
+  background: #111a18;
+  border: 1px solid #465044;
+  border-radius: 10px;
+}
+
+a {
+  color: #e4c48c;
+}
+
+a:focus-visible {
+  outline: 3px solid #e4c48c;
+  outline-offset: 4px;
+}
