@@ -95,14 +95,29 @@ export default function Library({ characters = [] }) {
     })
 
   return (
-    <section aria-labelledby="library-title">
-      <div className="section-heading">
-        <h2 id="library-title">Biblioteca de personajes</h2>
+    <section className="umbra-library" aria-labelledby="library-title">
+      <header className="library-intro">
+        <p className="library-eyebrow">
+          ✦ UMBRA · ARCHIVO DE CRÓNICAS
+        </p>
 
-        <Link className="text-button" to="/crear-personaje">
-          ＋ Crear personaje
+        <h2 id="library-title">
+          Biblioteca de personajes
+        </h2>
+
+        <p className="library-description">
+          Cada alma tiene una historia.
+          Explora tus personajes, descubre nuevas crónicas
+          y da vida a tus próximas aventuras.
+        </p>
+
+        <Link
+          className="primary-button library-create"
+          to="/crear-personaje"
+        >
+          ✦ Crear personaje
         </Link>
-      </div>
+      </header>
 
       {state?.message && (
         <p className="feedback success" role="status">
@@ -110,99 +125,111 @@ export default function Library({ characters = [] }) {
         </p>
       )}
 
-      <label className="search-field">
-        <Icon name="search" />
+      <div className="library-filter-panel">
+        <h3 className="library-filter-title">
+          Buscar en el archivo
+        </h3>
 
-        <input
-          aria-label="Buscar por nombre, clase, raza u origen"
-          type="search"
-          value={search}
-          maxLength={100}
-          onChange={event => updateFilter('q', event.target.value)}
-          placeholder="Buscar personaje…"
-        />
-      </label>
+        <label className="search-field">
+          <Icon name="search" />
 
-      <div className="form-row library-filters">
-        <label>
-          Clase
-
-          <select
-            value={type}
-            onChange={event => updateFilter('class', event.target.value)}
-          >
-            <option value="">Todas las clases</option>
-
-            {characterTypes.map(item => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
+          <input
+            aria-label="Buscar por nombre, clase, raza u origen"
+            type="search"
+            value={search}
+            maxLength={100}
+            onChange={event => updateFilter('q', event.target.value)}
+            placeholder="Buscar personaje…"
+          />
         </label>
 
-        <label>
-          Ordenar
+        <div className="form-row library-filters">
+          <label>
+            Clase
 
-          <select
-            value={sort}
-            onChange={event => updateFilter('sort', event.target.value)}
-          >
-            <option value="recent">Más recientes</option>
-            <option value="name">Nombre</option>
-            <option value="level">Mayor nivel</option>
-          </select>
-        </label>
-      </div>
+            <select
+              value={type}
+              onChange={event =>
+                updateFilter('class', event.target.value)
+              }
+            >
+              <option value="">Todas las clases</option>
 
-      <label className="preference-option">
-        <input
-          type="checkbox"
-          checked={favorites}
-          onChange={event =>
-            updateFilter(
-              'favorites',
-              event.target.checked ? '1' : ''
-            )
-          }
-        />
+              {characterTypes.map(item => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        Solo favoritos
-      </label>
+          <label>
+            Ordenar
 
-      {activeFilters.length > 0 && (
-        <div
-          className="active-filters"
-          aria-label="Filtros activos"
-        >
-          <p className="active-filters-title">
-            Filtros activos
-          </p>
-
-          <div className="filter-chip-list">
-            {activeFilters.map(filter => (
-              <button
-                key={filter.key}
-                type="button"
-                className="filter-chip"
-                onClick={() => updateFilter(filter.key, '')}
-                aria-label={`Quitar filtro ${filter.label}`}
-              >
-                <span>{filter.label}</span>
-                <span aria-hidden="true">×</span>
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className="clear-filters-button"
-            onClick={clearFilters}
-          >
-            Limpiar todos los filtros
-          </button>
+            <select
+              value={sort}
+              onChange={event =>
+                updateFilter('sort', event.target.value)
+              }
+            >
+              <option value="recent">Más recientes</option>
+              <option value="name">Nombre</option>
+              <option value="level">Mayor nivel</option>
+            </select>
+          </label>
         </div>
-      )}
+
+        <label className="preference-option">
+          <input
+            type="checkbox"
+            checked={favorites}
+            onChange={event =>
+              updateFilter(
+                'favorites',
+                event.target.checked ? '1' : ''
+              )
+            }
+          />
+
+          Solo favoritos
+        </label>
+
+        {activeFilters.length > 0 && (
+          <div
+            className="active-filters"
+            aria-label="Filtros activos"
+          >
+            <p className="active-filters-title">
+              Filtros activos
+            </p>
+
+            <div className="filter-chip-list">
+              {activeFilters.map(filter => (
+                <button
+                  key={filter.key}
+                  type="button"
+                  className="filter-chip"
+                  onClick={() =>
+                    updateFilter(filter.key, '')
+                  }
+                  aria-label={`Quitar filtro ${filter.label}`}
+                >
+                  <span>{filter.label}</span>
+                  <span aria-hidden="true">×</span>
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="clear-filters-button"
+              onClick={clearFilters}
+            >
+              Limpiar todos los filtros
+            </button>
+          </div>
+        )}
+      </div>
 
       <section
         className="private-characters-section"
@@ -210,7 +237,7 @@ export default function Library({ characters = [] }) {
       >
         <div className="section-heading">
           <h2 id="private-characters-title">
-            Mis personajes privados
+            ✦ Mis personajes privados
           </h2>
         </div>
 
@@ -224,14 +251,16 @@ export default function Library({ characters = [] }) {
             : `${results.length} personajes privados encontrados.`}
         </p>
 
-        <div className="character-grid">
-          {results.map(character => (
-            <CharacterCard
-              key={character.id}
-              character={character}
-            />
-          ))}
-        </div>
+        {results.length > 0 && (
+          <div className="character-grid">
+            {results.map(character => (
+              <CharacterCard
+                key={character.id}
+                character={character}
+              />
+            ))}
+          </div>
+        )}
 
         {results.length === 0 && (
           <div className="empty-state">

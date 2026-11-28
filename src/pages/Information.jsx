@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import './Privacy.css'
 
 export function Help() {
   return <section className="information-page">
@@ -15,21 +16,122 @@ export function Help() {
   </section>
 }
 
+
 export function Privacy() {
-  return <section className="information-page">
-    <h2>Cuenta y sesión</h2>
-    <p>Al registrarte, UMBRA envía tu nombre de usuario, correo electrónico y contraseña al servidor para crear tu cuenta. Al iniciar sesión, envía tu correo y contraseña para comprobar el acceso. El navegador usa una cookie de sesión para identificarte. Puedes cerrar la sesión desde Perfil.</p>
-    <p>La recuperación mediante código solo funciona con las cuentas locales de versiones anteriores.</p>
-    <h2>Personajes y visibilidad</h2>
-    <p>El servidor guarda en MariaDB tus fichas, favoritos y los retratos que subes. Puedes consultar tu biblioteca al iniciar sesión con la misma cuenta en otro navegador o dispositivo.</p>
-    <p>Las fichas privadas aparecen en tu biblioteca personal. Las fichas públicas pueden mostrarse en el catálogo para que otras personas consulten su contenido y retrato. Puedes cambiar la visibilidad, editar o eliminar una ficha desde tu biblioteca. Usa imágenes que tengas permiso para utilizar.</p>
-    <h2>Preferencias del navegador</h2>
-    <p>Los ajustes de apariencia y accesibilidad se guardan en este navegador por perfil, incluido un perfil para visitantes. Si borras los datos del sitio, se restablecen esos ajustes y tendrás que volver a iniciar sesión para acceder a tu biblioteca.</p>
-    <h2>Copias de seguridad</h2>
-    <p>En Perfil puedes descargar una copia JSON con los datos de tus fichas y sus favoritos. El archivo puede contener historias y otros datos que hayas escrito en las fichas. La exportación excluye las credenciales de la cuenta y los archivos de retratos almacenados en MariaDB.</p>
-    <Link className="secondary-button" to="/perfil">Ir a Perfil</Link>
-  </section>
+  return (
+    <section className="information-page privacy-page">
+      <header className="privacy-intro">
+        <p className="privacy-eyebrow">
+          ✦ UMBRA · EL ARCHIVO PROTEGIDO
+        </p>
+
+        <h2>Tu historia, tus decisiones</h2>
+
+        <p>
+          Conoce cómo se gestionan tus datos,
+          tus personajes y las preferencias
+          de tu experiencia en UMBRA.
+        </p>
+      </header>
+
+      <div className="privacy-grid">
+        <section className="privacy-card">
+          <div className="privacy-card-heading">
+            <span className="privacy-symbol" aria-hidden="true">
+              ✧
+            </span>
+            <h2>Cuenta y sesión</h2>
+          </div>
+
+          <p>
+            Al registrarte, UMBRA envía tu nombre de usuario,
+            correo electrónico y contraseña al servidor para
+            crear tu cuenta. Al iniciar sesión, envía tu correo
+            y contraseña para comprobar el acceso.
+            El navegador usa una cookie de sesión para
+            identificarte. Puedes cerrar la sesión desde Perfil.
+          </p>
+
+          <p>
+            La recuperación mediante código solo funciona
+            con las cuentas locales de versiones anteriores.
+          </p>
+        </section>
+
+        <section className="privacy-card">
+          <div className="privacy-card-heading">
+            <span className="privacy-symbol" aria-hidden="true">
+              ✦
+            </span>
+            <h2>Personajes y visibilidad</h2>
+          </div>
+
+          <p>
+            El servidor guarda en MariaDB tus fichas,
+            favoritos y los retratos que subes.
+            Puedes consultar tu biblioteca al iniciar sesión
+            con la misma cuenta en otro navegador o dispositivo.
+          </p>
+
+          <p>
+            Las fichas privadas aparecen en tu biblioteca personal.
+            Las fichas públicas pueden mostrarse en el catálogo
+            para que otras personas consulten su contenido y retrato.
+            Puedes cambiar la visibilidad, editar o eliminar
+            una ficha desde tu biblioteca. Usa imágenes que
+            tengas permiso para utilizar.
+          </p>
+        </section>
+
+        <section className="privacy-card">
+          <div className="privacy-card-heading">
+            <span className="privacy-symbol" aria-hidden="true">
+              ✧
+            </span>
+            <h2>Preferencias del navegador</h2>
+          </div>
+
+          <p>
+            Los ajustes de apariencia y accesibilidad se guardan
+            en este navegador por perfil, incluido un perfil
+            para visitantes. Si borras los datos del sitio,
+            se restablecen esos ajustes y tendrás que volver
+            a iniciar sesión para acceder a tu biblioteca.
+          </p>
+        </section>
+
+        <section className="privacy-card">
+          <div className="privacy-card-heading">
+            <span className="privacy-symbol" aria-hidden="true">
+              ✦
+            </span>
+            <h2>Copias de seguridad</h2>
+          </div>
+
+          <p>
+            En Perfil puedes descargar una copia JSON con
+            los datos de tus fichas y sus favoritos.
+            El archivo puede contener historias y otros datos
+            que hayas escrito en las fichas. La exportación
+            excluye las credenciales de la cuenta y los archivos
+            de retratos almacenados en MariaDB.
+          </p>
+        </section>
+      </div>
+
+      <footer className="privacy-footer">
+        <p>
+          ✦ Tus historias merecen un lugar donde conservarse.
+        </p>
+
+        <Link className="secondary-button privacy-profile-link" to="/perfil">
+          Ir a Perfil
+        </Link>
+      </footer>
+    </section>
+  )
 }
+
 
 export function NotFound() {
   return <section className="information-page error-page">

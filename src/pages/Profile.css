@@ -1,0 +1,386 @@
+
+.umbra-profile {
+  display: grid;
+  gap: 24px;
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-bottom: 56px;
+}
+
+.umbra-profile > svg {
+  display: none;
+}
+
+.umbra-profile .profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      var(--surface-raised),
+      transparent 72%
+    ),
+    var(--surface);
+}
+
+.profile-hero-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--gold);
+}
+
+.profile-hero-copy {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.umbra-profile .profile-eyebrow,
+.umbra-profile .profile-section-eyebrow {
+  color: var(--gold);
+  font-size: calc(11px * var(--text-scale));
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.6;
+}
+
+.umbra-profile .profile-hero h2 {
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: calc(clamp(32px, 4vw, 48px) * var(--text-scale));
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.umbra-profile .profile-hero-copy > p:last-child {
+  color: var(--muted);
+  font-size: calc(14px * var(--text-scale));
+  line-height: 1.7;
+}
+
+.umbra-profile .profile-identity {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.umbra-profile .profile-identity h3 {
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: calc(clamp(28px, 3vw, 38px) * var(--text-scale));
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.umbra-profile .profile-identity > p:not(.profile-section-eyebrow) {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--surface-raised);
+  color: var(--foreground);
+  font-size: calc(12px * var(--text-scale));
+}
+
+.profile-account-status span {
+  color: var(--gold);
+}
+
+.umbra-profile .profile-overview {
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.umbra-profile .profile-overview h3,
+.umbra-profile .profile-section-heading h3 {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: calc(28px * var(--text-scale));
+  font-weight: 500;
+}
+
+.profile-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.profile-stat-card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  min-height: 132px;
+  min-width: 0;
+  padding: 18px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--input-background);
+  text-align: center;
+}
+
+.profile-stat-card strong {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: calc(40px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-stat-card span {
+  color: var(--muted);
+  font-size: calc(12px * var(--text-scale));
+  overflow-wrap: anywhere;
+}
+
+.umbra-profile .profile-main-action {
+  display: grid;
+  justify-items: center;
+}
+
+.umbra-profile .profile-main-action .primary-button {
+  width: min(100%, 420px);
+  min-height: 54px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: calc(22px * var(--text-scale));
+}
+
+.umbra-profile .profile-backup,
+.umbra-profile .profile-settings {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.umbra-profile .profile-section-heading {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.umbra-profile .profile-section-heading > p:last-child {
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: calc(14px * var(--text-scale));
+  line-height: 1.8;
+}
+
+.profile-backup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profile-backup-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-background);
+}
+
+.profile-backup-card h4 {
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: calc(25px * var(--text-scale));
+  font-weight: 500;
+}
+
+.umbra-profile .profile-backup-card > p {
+  color: var(--muted);
+  font-size: calc(13px * var(--text-scale));
+  line-height: 1.8;
+}
+
+.profile-backup-card .secondary-button {
+  margin-top: auto;
+  border-color: var(--gold);
+  border-radius: 7px;
+}
+
+.profile-import-label {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  color: var(--foreground);
+  font-size: calc(13px * var(--text-scale));
+}
+
+.profile-import-label input[type="file"] {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.profile-import-label input[type="file"]::file-selector-button {
+  padding: 9px 12px;
+  margin-right: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.profile-import-status {
+  color: var(--gold);
+}
+
+.profile-backup .feedback {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-backup .feedback ul {
+  padding-left: 22px;
+  margin-top: 12px;
+}
+
+.profile-links {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-setting-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input-background);
+  color: var(--foreground);
+  font-size: calc(14px * var(--text-scale));
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.profile-setting-link:hover {
+  border-color: var(--gold);
+  background: var(--surface-raised);
+}
+
+.profile-setting-link span:last-child {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.profile-session {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.umbra-profile .profile-session p {
+  color: var(--muted);
+}
+
+.profile-logout {
+  width: min(100%, 300px);
+  border-color: var(--border);
+  border-radius: 8px;
+}
+
+.profile-logout:hover {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+@media (max-width: 767px) {
+  .umbra-profile {
+    gap: 18px;
+  }
+
+  .umbra-profile .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .profile-hero-icon {
+    width: 66px;
+    height: 66px;
+  }
+
+  .profile-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-backup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .umbra-profile .profile-identity,
+  .umbra-profile .profile-overview,
+  .umbra-profile .profile-backup,
+  .umbra-profile .profile-settings,
+  .profile-session {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 359px) {
+  .profile-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-setting-link {
+    transition: none;
+  }
+}

@@ -39,6 +39,28 @@ export default function Login({ onLogin }) {
   }
 
   return <section className="login-page" aria-labelledby="login-title">
+    
+<div className="login-art" aria-hidden="true">
+  <div className="login-art-content">
+    <p className="login-art-eyebrow">
+      ✦ UMBRA · TUS HISTORIAS
+    </p>
+
+    <h2>
+      Donde nacen las leyendas.
+    </h2>
+
+    <p>
+      Explora nuevos mundos, crea personajes
+      y escribe historias que perduren.
+    </p>
+
+    <span className="login-art-signature">
+      ✧ Cada alma tiene una historia ✧
+    </span>
+  </div>
+</div>
+
     <div className="login-intro">
       <Icon name="sigil" size={60} />
       <h1 id="login-title">Cruza el umbral</h1>
@@ -47,7 +69,12 @@ export default function Login({ onLogin }) {
 
     <div className="login-divider" aria-hidden="true"><span>❖</span></div>
 
-    <p className="form-hint" id="login-notice">Accede a tu cuenta local de este navegador. Los campos con * son obligatorios.</p>
+
+    <p className="form-hint" id="login-notice">
+      Accede a tu cuenta de UMBRA. Tus personajes se gestionan
+      mediante Spring Boot y MariaDB.
+      Los campos con * son obligatorios.
+    </p>
     <form className="login-form" noValidate aria-describedby="login-notice" onSubmit={handleSubmit}>
       <div className="login-field">
         <label htmlFor="login-email">Correo electrónico *</label>

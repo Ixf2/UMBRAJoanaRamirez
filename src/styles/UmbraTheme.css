@@ -1,0 +1,388 @@
+
+.app-frame {
+  --umbra-radius: 12px;
+  --umbra-shadow: 0 16px 38px rgba(0, 0, 0, .18);
+  --umbra-soft-gold: var(--gold);
+}
+
+.app-frame .main-content {
+  padding-bottom: 36px;
+}
+
+.app-frame .page-heading {
+  position: relative;
+  margin-bottom: 24px;
+  padding: 24px 0 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-frame .page-heading::after {
+  content: "✦";
+  position: absolute;
+  right: 4px;
+  bottom: 17px;
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.app-frame .page-heading .eyebrow {
+  font-size: calc(11px * var(--text-scale));
+  letter-spacing: .18em;
+}
+
+.app-frame .page-heading h1 {
+  margin-top: 12px;
+  color: var(--foreground);
+  font-size: calc(clamp(2rem, 3.5vw, 3rem) * var(--text-scale));
+}
+
+.app-frame .header {
+  background: var(--background);
+  border-bottom-color: var(--border);
+}
+
+.app-frame .brand {
+  color: var(--foreground);
+  letter-spacing: .06em;
+}
+
+.app-frame .bottom-navigation {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.app-frame .nav-item {
+  border-radius: 8px;
+  transition: color .2s ease, background .2s ease;
+}
+
+.app-frame .nav-item:hover,
+.app-frame .nav-item.active {
+  color: var(--gold);
+  background: var(--surface-raised);
+}
+
+.app-frame .primary-button,
+.app-frame .secondary-button {
+  border-radius: 8px;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.app-frame .primary-button:hover,
+.app-frame .secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.app-frame .secondary-button {
+  border-color: var(--border);
+}
+
+.app-frame input,
+.app-frame select,
+.app-frame textarea {
+  border-radius: 8px;
+}
+
+.app-frame input:focus,
+.app-frame select:focus,
+.app-frame textarea:focus {
+  border-color: var(--gold);
+}
+
+.umbra-library {
+  display: grid;
+  gap: 30px;
+  padding-bottom: 36px;
+}
+
+.umbra-library .library-intro {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 36px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--umbra-radius);
+  background:
+    radial-gradient(
+      ellipse at top right,
+      var(--surface-raised),
+      transparent 72%
+    ),
+    var(--surface);
+}
+
+.umbra-library .library-intro::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  color: var(--gold);
+  font-size: 36px;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.umbra-library .library-eyebrow {
+  color: var(--gold);
+  font-size: calc(11px * var(--text-scale));
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.umbra-library .library-intro h2 {
+  color: var(--foreground);
+  font-size: calc(clamp(2rem, 3.4vw, 3rem) * var(--text-scale));
+}
+
+.umbra-library .library-description {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: calc(14px * var(--text-scale));
+  line-height: 1.8;
+}
+
+.umbra-library .library-create {
+  width: fit-content;
+  min-width: 180px;
+  padding-inline: 24px;
+  border: 1px solid var(--gold);
+  background: var(--surface-raised);
+  color: var(--foreground);
+}
+
+.umbra-library .library-create:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--button-text);
+}
+
+.umbra-library .library-filter-panel {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--umbra-radius);
+  background: var(--surface);
+}
+
+.umbra-library .library-filter-title {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: calc(24px * var(--text-scale));
+  font-weight: 500;
+}
+
+.umbra-library .search-field {
+  gap: 12px;
+  margin: 0;
+  padding: 0 14px;
+  min-height: var(--control-height);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input-background);
+}
+
+.umbra-library .search-field:focus-within {
+  border-color: var(--gold);
+}
+
+.umbra-library .search-field input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.umbra-library .library-filters {
+  margin-bottom: 0;
+}
+
+.umbra-library .library-filters label {
+  gap: 9px;
+}
+
+.umbra-library .preference-option {
+  width: fit-content;
+}
+
+.umbra-library .active-filters {
+  margin: 0;
+  border-radius: 8px;
+}
+
+.umbra-library .private-characters-section,
+.umbra-library .public-characters-section {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--umbra-radius);
+  background: var(--surface);
+}
+
+.umbra-library .public-characters-section {
+  border-top: 1px solid var(--border);
+}
+
+.umbra-library .section-heading {
+  margin: 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.umbra-library .section-heading h2 {
+  color: var(--gold);
+  font-size: calc(27px * var(--text-scale));
+}
+
+.umbra-library .search-results,
+.umbra-library .form-hint {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.umbra-library .character-grid {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 220px), 1fr)
+  );
+  gap: 20px;
+}
+
+.umbra-library .character-card {
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input-background);
+  box-shadow: var(--umbra-shadow);
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.umbra-library .character-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 34px rgba(0, 0, 0, .24);
+}
+
+.umbra-library .character-card .character-portrait {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.umbra-library .character-info {
+  padding: 18px;
+}
+
+.umbra-library .character-info h3 {
+  color: var(--foreground);
+  font-size: calc(25px * var(--text-scale));
+  line-height: 1.2;
+}
+
+.umbra-library .character-info p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: calc(12px * var(--text-scale));
+}
+
+.umbra-library .favorite-label {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--gold);
+}
+
+.umbra-library .empty-state {
+  justify-items: center;
+  padding: 30px 18px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.umbra-library .empty-state p {
+  color: var(--muted);
+}
+
+.umbra-library .empty-state .primary-button {
+  max-width: 280px;
+}
+
+.app-frame .editor-page,
+.app-frame .auth-page,
+.app-frame .profile-panel,
+.app-frame .information-page {
+  border-radius: 10px;
+}
+
+.app-frame .character-form .form-field,
+.app-frame .traits-field,
+.app-frame .portrait-editor,
+.app-frame .profile-panel,
+.app-frame .inspiration-panel {
+  border-color: var(--border);
+}
+
+.app-frame .attribute-grid div {
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.app-frame .attribute-grid dd {
+  color: var(--gold);
+}
+
+@media (max-width: 767px) {
+  .umbra-library {
+    gap: 20px;
+  }
+
+  .umbra-library .library-intro,
+  .umbra-library .library-filter-panel,
+  .umbra-library .private-characters-section,
+  .umbra-library .public-characters-section {
+    padding: 16px;
+  }
+
+  .umbra-library .library-create {
+    width: 100%;
+  }
+
+  .umbra-library .character-grid {
+    gap: 12px;
+  }
+
+  .umbra-library .character-info {
+    padding: 12px;
+  }
+
+  .umbra-library .character-info h3 {
+    font-size: calc(21px * var(--text-scale));
+  }
+}
+
+@media (max-width: 420px) {
+  .umbra-library .library-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-frame .primary-button,
+  .app-frame .secondary-button,
+  .app-frame .nav-item,
+  .umbra-library .character-card {
+    transition: none;
+    transform: none;
+  }
+}

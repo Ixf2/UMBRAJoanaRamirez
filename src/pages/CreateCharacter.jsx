@@ -1,4 +1,5 @@
 
+import './CreateCharacter.css'
 import { useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import AppForm from '../components/forms/AppForm.jsx'

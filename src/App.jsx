@@ -1,4 +1,5 @@
-
+import './App.css'
+import './styles/UmbraTheme.css'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useMatch } from 'react-router'
 import Header from './components/header/Header.jsx'
@@ -95,11 +96,14 @@ const page = pageTitles[path] || (
         Saltar al contenido
       </a>
 
-      <Header
-        login={isLogin}
-        user={user}
-        onNotify={() => setNotificationsOpen(true)}
-      />
+      
+<Header
+  login={isLogin}
+  user={user}
+  onLogout={onLogout}
+  onNotify={() => setNotificationsOpen(true)}
+/>
+
 
       <ConnectionStatus />
 

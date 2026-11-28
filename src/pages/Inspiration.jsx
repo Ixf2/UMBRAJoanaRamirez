@@ -11,7 +11,7 @@ import { validateForm } from '../utils/validateForm.js'
 import './Inspiration.css'
 
 const fields = [
-  { name: 'name', label: 'Nombre', required: true, minLength: 2, maxLength: 60 },
+  { name: 'name', label: 'Nombre', required: true, minLength: 2, maxLength: 50 },
   { name: 'type', label: 'Clase', required: true, options: characterTypes },
   { name: 'race', label: 'Raza', required: true, options: characterRaces },
   { name: 'level', label: 'Nivel', type: 'number', required: true, min: 1, max: 20 },
@@ -138,31 +138,90 @@ export default function Inspiration({ preferences, onSave }) {
     setTraitError('')
   }
 
-  async function handleSave(event) {
-    event.preventDefault()
-    if (readingImage || saveInProgress.current) return
-    setSaveError('')
-    if (Object.keys(errors).length) {
-      setSubmitted(true)
-      requestAnimationFrame(() => {
-        const invalid = form.current?.querySelector('[aria-invalid="true"]')
-        invalid?.focus()
-        invalid?.scrollIntoView({ block: 'center' })
-      })
-      return
-    }
-    saveInProgress.current = true
-    setSaving(true)
-    try {
-      const saved = await onSave({ ...character, id: undefined, name: character.name.trim(), level: Number(character.level), stats: character.stats.map(Number) })
-      navigate('/biblioteca', { state: { message: `${saved.name}: personaje guardado desde Inspiración.` } })
-    } catch (failure) {
-      setSaveError(failure?.message || 'No se pudo guardar el personaje. Vuelve a intentarlo.')
-    } finally {
-      saveInProgress.current = false
-      setSaving(false)
-    }
+  
+async function handleSave(event) {
+  event.preventDefault()
+
+  if (readingImage || saveInProgress.current) return
+
+  setSaveError('')
+
+  if (Object.keys(errors).length) {
+    setSubmitted(true)
+
+    requestAnimationFrame(() => {
+      const invalid = form.current?.querySelector(
+        '[aria-invalid="true"]'
+      )
+
+      invalid?.focus()
+      invalid?.scrollIntoView({ block: 'center' })
+    })
+
+    return
   }
+
+  saveInProgress.current = true
+  setSaving(true)
+
+  try {
+    let archivo = null
+
+    if (character.imageDataUrl) {
+      const respuestaImagen = await fetch(character.imageDataUrl)
+
+      if (!respuestaImagen.ok) {
+        throw new Error('No se pudo preparar la imagen del personaje.')
+      }
+
+      const blob = await respuestaImagen.blob()
+
+      const extensiones = {
+        'image/png': 'png',
+        'image/jpeg': 'jpg',
+        'image/webp': 'webp'
+      }
+
+      const extension = extensiones[blob.type]
+
+      if (!extension) {
+        throw new Error('El formato de imagen no es compatible.')
+      }
+
+      archivo = new File(
+        [blob],
+        character.imageName || `retrato.${extension}`,
+        { type: blob.type }
+      )
+    }
+
+    const saved = await onSave(
+      {
+        ...character,
+        id: undefined,
+        name: character.name.trim(),
+        level: Number(character.level),
+        stats: character.stats.map(Number)
+      },
+      archivo
+    )
+
+    navigate('/biblioteca', {
+      state: {
+        message: `${saved.name}: personaje guardado desde Inspiración.`
+      }
+    })
+  } catch (failure) {
+    setSaveError(
+      failure?.message ||
+      'No se pudo guardar el personaje. Vuelve a intentarlo.'
+    )
+  } finally {
+    saveInProgress.current = false
+    setSaving(false)
+  }
+}
+
 
   const fieldProps = field => ({ field, locked: lockedFields.includes(field), onLock: toggleLock, onChange: () => generate(field), onEditEnd: () => finishEditing(field), error: errors[field] })
   const inputProps = name => ({ id: `inspiration-input-${name}`, name, 'aria-labelledby': `inspiration-${name}-title`, 'aria-invalid': Boolean(errors[name]), 'aria-describedby': errors[name] ? `inspiration-${name}-error` : undefined })
@@ -201,7 +260,7 @@ export default function Inspiration({ preferences, onSave }) {
           {character.imageDataUrl && <button className="secondary-button" type="button" onClick={() => edit('portrait', { imageDataUrl: '', imageName: '' })}>Quitar imagen subida</button>}
           {imageError && <p className="field-error" role="alert">{imageError}</p>}
         </Field>
-        <Field {...fieldProps('name')}><input {...inputProps('name')} className="inspiration-name" type="text" required minLength={2} maxLength={60} value={character.name} onChange={event => edit('name', { name: event.target.value })} /></Field>
+        <Field {...fieldProps('name')}><input {...inputProps('name')} className="inspiration-name" type="text" required minLength={2} maxLength={50} value={character.name} onChange={event => edit('name', { name: event.target.value })} /></Field>
       </div>
 
       <div className="inspiration-fields">
