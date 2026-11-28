@@ -112,7 +112,8 @@
       "Texto: cuatro tamaños y deslizador. Contraste: normal, alto e invertido. Lectura: avisos de pantalla, voz voluntaria y velocidad.",
       "Teclado: foco reforzado y tabla de atajos nativos. Apariencia: tres temas, tres tamaños de elementos, seis acentos y movimiento reducido.",
       "Choices utiliza radios reales dentro de fieldset y legend para que se puedan recorrer con teclado y lectores de pantalla. Preview permite ver el efecto.",
-      "Restablecer entrega defaultPreferences al perfil activo. Un submenú desconocido muestra NotFound. El modo de contraste prevalece sobre el color del tema sin borrar la elección."
+      "Restablecer entrega defaultPreferences al perfil activo. Un submenú desconocido muestra NotFound. El modo de contraste prevalece sobre el color del tema sin borrar la elección.",
+      "El panel muestra los ajustes vigentes. Los submenús vuelven al panel, y el panel vuelve a Perfil. La ruta requiere sesión."
     ],
     "functions": {
       "labelFor": "Encuentra el texto visible correspondiente a un valor de configuración.",
@@ -136,7 +137,8 @@
   "src/components/header/Header.jsx": {
     "summary": "Muestra la marca, el menú, las notificaciones y el cierre de sesión.",
     "details": [
-      "El menú se cierra al pulsar fuera o al pulsar Escape. En las pantallas de acceso, la cabecera ofrece enlaces a Inicio y Ayuda."
+      "El menú se cierra al pulsar fuera o al pulsar Escape. En las pantallas de acceso, la cabecera ofrece enlaces a Inicio y Ayuda.",
+      "Ayuda usa la ruta React. Ayuda HTML se abre mediante un enlace a /ayuda.html. El menú marca activa la sección correspondiente."
     ]
   },
   "src/components/bottomnavigation/BottomNavigation.jsx": {
@@ -514,10 +516,11 @@
   "src/pages/CharacterDetail.jsx": {
     "summary": "Muestra la ficha propia y sus acciones de edición.",
     "details": [
-      "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor."
+      "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
+      "Distribuye retrato y datos básicos junto a las secciones de contenido. Las acciones y la confirmación de borrado aparecen debajo."
     ],
     "functions": {
-      "CharacterDetail": "Compone la ficha local.",
+      "CharacterDetail": "Compone la ficha propia obtenida del servidor.",
       "ejecutar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
       "duplicar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
       "eliminar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
@@ -670,5 +673,17 @@
   },
   "src/styles/UmbraTheme.css": {
     "summary": "Aplica el lenguaje visual de UMBRA a la estructura y a componentes compartidos."
+  },
+  "public/ayuda.html": {
+    "summary": "Centro de ayuda estático disponible en /ayuda.html.",
+    "details": [
+      "Guía de seis secciones con un enlace de regreso a Inicio. Carga /ayuda.css mediante el documento HTML."
+    ]
+  },
+  "public/ayuda.css": {
+    "summary": "Estilos propios del centro de ayuda HTML.",
+    "details": [
+      "Define la columna de lectura, los bloques temáticos y el foco visible del enlace."
+    ]
   }
 }

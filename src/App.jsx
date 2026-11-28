@@ -282,18 +282,22 @@ function Workspace({ user, onLogin, onLogout, accountError }) {
 
           <Route
             path="/ayuda"
-            element={<Help />}
+            element={<Help user={user} />}
           />
 
           <Route
             path="/accesibilidad/:section?"
             element={
-              <Accessibility
-                preferences={preferences}
-                onChange={updatePreferences}
-                error={preferenceError}
-                user={user}
-              />
+              user ? (
+                <Accessibility
+                  preferences={preferences}
+                  onChange={updatePreferences}
+                  error={preferenceError}
+                  user={user}
+                />
+              ) : (
+                <Navigate to="/login" replace />
+              )
             }
           />
 

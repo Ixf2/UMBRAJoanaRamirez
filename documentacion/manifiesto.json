@@ -1,7 +1,7 @@
 {
   "date": "28/11/2026",
-  "source_files": 72,
-  "source_lines": 11415,
+  "source_files": 74,
+  "source_lines": 12653,
   "unit_tests": 17,
   "files": [
     {
@@ -18,9 +18,9 @@
     },
     {
       "path": "src/App.jsx",
-      "bytes": 10828,
-      "lines": 421,
-      "sha256": "ab95121eaa1e28d5854ad7bae3d5589f3fa53947212f80cd2f641d8ebcd9b7a6"
+      "bytes": 11010,
+      "lines": 425,
+      "sha256": "80c728df896f2856dc64aed590cf878ab12162a191f4996eca4ff777dd7be6ac"
     },
     {
       "path": "src/pages/Home.jsx",
@@ -42,9 +42,9 @@
     },
     {
       "path": "src/pages/Login.jsx",
-      "bytes": 5075,
+      "bytes": 5139,
       "lines": 117,
-      "sha256": "ffeaee5e82f0778a3eab75f8bc210373090abbec5215394db8110914d4b28d0a"
+      "sha256": "9e4b0be8cb605976b5335ff47674aafb7655eda10478792974d6ae7a0dce47a0"
     },
     {
       "path": "src/pages/Auth.jsx",
@@ -60,21 +60,21 @@
     },
     {
       "path": "src/pages/Accessibility.jsx",
-      "bytes": 9628,
-      "lines": 114,
-      "sha256": "facf008831718b4688a597a6657eb16af25d4cc59175a8480756ed6c93e0a335"
+      "bytes": 16264,
+      "lines": 559,
+      "sha256": "15145ecc1a87420ddb237bca0f1c58b368c5489565088ccd4652f3353dad4aaf"
     },
     {
       "path": "src/pages/Information.jsx",
-      "bytes": 6791,
-      "lines": 144,
-      "sha256": "06856a52d06ab66c09b4f568ffe96f4b04d0dfd0b011f999e9ff3c2b9a8ad98f"
+      "bytes": 6645,
+      "lines": 146,
+      "sha256": "8f5f5dc6080636ce2ca97f18ed69de4c84a7119bd1e23104a2a4d22407a3b662"
     },
     {
       "path": "src/components/header/Header.jsx",
-      "bytes": 4324,
-      "lines": 170,
-      "sha256": "efae1e29322d4c628165a77aa614bdffd15a829c1a6f9dcca9f41679d0094bec"
+      "bytes": 5595,
+      "lines": 207,
+      "sha256": "22025e8bb40efedee952ee9545f7a9a97fbc91958d74b9701d1ad614e5fac230"
     },
     {
       "path": "src/components/bottomnavigation/BottomNavigation.jsx",
@@ -180,9 +180,9 @@
     },
     {
       "path": "src/data/navigation.js",
-      "bytes": 1217,
-      "lines": 24,
-      "sha256": "1c2230c0b5cc331334eb1857b21ac7fcebaf74f9ee217d5c879250faa6668386"
+      "bytes": 1252,
+      "lines": 25,
+      "sha256": "54e5be4b97af0be0e4c464a0574ff65e9a8b6394d1f0e6d552e8e7ef7ac9cd1c"
     },
     {
       "path": "src/data/accessibility.js",
@@ -198,9 +198,9 @@
     },
     {
       "path": "src/App.css",
-      "bytes": 26863,
-      "lines": 1413,
-      "sha256": "2896a2eca1e981d8d281d8b324997ee595b6596ac9e4077c1da1d25e4d9cc4ba"
+      "bytes": 29672,
+      "lines": 1557,
+      "sha256": "48ffd8436b37a0c86b58df7a7f9c7f1192f9acde938232266f474d22590d10a6"
     },
     {
       "path": "src/pages/Login.css",
@@ -210,9 +210,9 @@
     },
     {
       "path": "src/pages/Accessibility.css",
-      "bytes": 6041,
-      "lines": 319,
-      "sha256": "a7b085692a84ff0cae2e30d0cda957864b020f639382b6429d70d954fbb52b5d"
+      "bytes": 6686,
+      "lines": 347,
+      "sha256": "536da9125c31bc9bf31e8bb2576013d23b828dbad7dcca7d250d8c7277337a72"
     },
     {
       "path": "package.json",
@@ -282,9 +282,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 24305,
-      "lines": 271,
-      "sha256": "fbd4e52ce9fddb0ada1628a87c7d939d0a268ab0ecc02cef70a38d26dd23e271"
+      "bytes": 26038,
+      "lines": 281,
+      "sha256": "0153bd7127f239d78166e0e7dfcc02ba020e8b97199c94eb9ee56d646cea7971"
     },
     {
       "path": "LICENSE",
@@ -312,15 +312,15 @@
     },
     {
       "path": "src/pages/CharacterDetail.css",
-      "bytes": 6529,
-      "lines": 356,
-      "sha256": "89f6fc84a3d6baa07a71ce67fa31eb4b176ed7008f2e6b220f133f97a91afe0d"
+      "bytes": 15320,
+      "lines": 767,
+      "sha256": "963c0a157881f8585941b7255a96e205b4bef4c0fd9a9c6152996c8732f83513"
     },
     {
       "path": "src/pages/CharacterDetail.jsx",
-      "bytes": 8403,
-      "lines": 339,
-      "sha256": "6423aadabeb1b8518af895301af266faeeea149eaf10da56a37045e824b1cd76"
+      "bytes": 9494,
+      "lines": 372,
+      "sha256": "eea40f1750447118072160fabf71737b935c0283f26ec74226db3586159ea1df"
     },
     {
       "path": "src/pages/Inspiration.css",
@@ -378,9 +378,9 @@
     },
     {
       "path": "documentacion/LEEME.md",
-      "bytes": 3506,
-      "lines": 52,
-      "sha256": "056193f0e15dcb942c0fe0874a0cdf273ae31dae5110e79ea3560e7145b6f6ca"
+      "bytes": 3719,
+      "lines": 54,
+      "sha256": "9744442cea0b1271106c094133fa5e54e9c3d1602d29def241e43aaef7aff144"
     },
     {
       "path": "scripts/convertir-fuentes.mjs",
@@ -435,6 +435,18 @@
       "bytes": 7965,
       "lines": 388,
       "sha256": "22ae6fbba54e8caaa5c4d1af610986265a4e38ec9df4104b329eaa05f74d3dc9"
+    },
+    {
+      "path": "public/ayuda.html",
+      "bytes": 1743,
+      "lines": 85,
+      "sha256": "10a749db6fb774b07f0aa160ac5281360ec8db4dda2c296996f5b18b4d90fde6"
+    },
+    {
+      "path": "public/ayuda.css",
+      "bytes": 479,
+      "lines": 36,
+      "sha256": "6018b3f921458c9fea517101e060d24f7ea31d78bb8720e6ab1fe14dd162f3e7"
     }
   ]
 }

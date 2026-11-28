@@ -1,20 +1,227 @@
 import { Link } from 'react-router'
 import './Privacy.css'
+import Icon from '../components/icon/Icon.jsx'
+import './Help.css'
+
 
 export function Help() {
-  return <section className="information-page">
-    <p>Umbra es un espacio para imaginar personajes, guardar sus fichas y dar vida a sus historias.</p>
-    <details><summary>¿Cómo navego por Umbra?</summary><p>Usa el menú superior para acceder a todas las secciones y la barra inferior para Inicio, Biblioteca, Inspiración y Perfil.</p></details>
-    <details><summary>¿Necesito iniciar sesión?</summary><p>Puedes crear y guardar personajes como invitado. Si creas una cuenta local, tendrás una biblioteca independiente en este navegador. Guarda el código de recuperación que aparece al registrarte.</p></details>
-    <details><summary>¿Dónde se guardan mis personajes?</summary><p>En el almacenamiento de este navegador. No se sincronizan entre dispositivos. Desde Perfil puedes exportar una copia JSON y restaurarla en otro navegador o cuenta. Borrar los datos del sitio elimina las cuentas y las bibliotecas locales.</p></details>
-    <details><summary>¿Cómo edito o elimino una ficha?</summary><p>Abre un personaje desde Inicio o Biblioteca. Su ficha tiene una pantalla propia con desplazamiento normal y un enlace para volver. Puedes marcarlo como favorito, editarlo, duplicarlo o eliminarlo. La confirmación para eliminar aparece dentro de la misma pantalla.</p></details>
-    <details><summary>¿Qué ocurre si pierdo la conexión?</summary><p>Se muestra un aviso y puedes seguir trabajando mientras la app esté abierta. Para volver a cargarla necesitas conexión al sitio o tener el servidor local en marcha.</p></details>
-    <details><summary>¿Cómo recupero mi contraseña?</summary><p>Abre «¿Olvidaste tu contraseña?» e introduce tu correo y el código que guardaste al crear la cuenta. La recuperación es local y no envía correos. Si borraste los datos del navegador, necesitarás crear otra cuenta e importar tu copia de personajes.</p></details>
-    <details><summary>¿Cómo mejoro la legibilidad?</summary><p>En Accesibilidad puedes aumentar el contraste y el tamaño del texto. La interfaz también respeta la preferencia del sistema de reducir el movimiento.</p></details>
-    <Link className="secondary-button" to="/accesibilidad">Abrir Accesibilidad</Link>
-    <Link className="inline-link" to="/inicio">Volver a Inicio</Link>
-  </section>
+  const questions = [
+    {
+      question: '¿Cómo navego por UMBRA?',
+      answer: 'Utiliza el menú superior para acceder a las secciones de la aplicación. También puedes utilizar la barra inferior para navegar entre Inicio, Biblioteca, Inspiración y Perfil.'
+    },
+    {
+      question: '¿Necesito iniciar sesión?',
+      answer: 'Sí. Para crear, guardar y gestionar tus personajes necesitas registrarte e iniciar sesión con tu cuenta de UMBRA.'
+    },
+    {
+      question: '¿Dónde se guardan mis personajes?',
+      answer: 'Tus fichas se almacenan en MariaDB a través del servidor Spring Boot. Puedes consultar tu biblioteca desde otro navegador o dispositivo utilizando tu cuenta, siempre que tenga acceso al servidor.'
+    },
+    {
+      question: '¿Cómo creo un personaje?',
+      answer: 'Accede a Biblioteca y selecciona Crear personaje. Introduce el nombre, la historia, la personalidad y los atributos. Después guarda la ficha para añadirla a tu biblioteca.'
+    },
+    {
+      question: '¿Cómo edito o elimino una ficha?',
+      answer: 'Abre un personaje desde Biblioteca. En su ficha encontrarás las opciones de favoritos, editar, duplicar y eliminar. Antes de eliminar un personaje se solicita confirmación.'
+    },
+    {
+      question: '¿Qué diferencia hay entre público y privado?',
+      answer: 'Un personaje privado pertenece a tu biblioteca personal. Si lo configuras como público, otras personas podrán consultar su ficha desde el catálogo público.'
+    },
+    {
+      question: '¿Cómo funciona Inspiración?',
+      answer: 'Inspiración genera propuestas aleatorias de personajes. Puedes modificar los campos, bloquear los que quieras conservar y generar nuevas combinaciones antes de guardar el resultado.'
+    },
+    {
+      question: '¿Puedo hacer copias de seguridad?',
+      answer: 'Sí. Desde Perfil puedes exportar tus personajes a un archivo JSON e importar copias anteriores. La exportación actual no incluye automáticamente los retratos almacenados en MariaDB.'
+    },
+    {
+      question: '¿Qué ocurre si pierdo la conexión?',
+      answer: 'UMBRA puede avisarte cuando se pierde la conexión. Las operaciones que necesitan consultar o modificar MariaDB requieren que el servidor esté disponible.'
+    },
+    {
+      question: '¿Cómo recupero mi contraseña?',
+      answer: 'La recuperación mediante código corresponde a las cuentas locales de versiones anteriores. No restablece la contraseña de las cuentas actuales del servidor. Si no puedes acceder, necesitarás un mecanismo de recuperación del backend.'
+    },
+    {
+      question: '¿Cómo mejoro la accesibilidad?',
+      answer: 'Desde Perfil puedes entrar en Accesibilidad para configurar el tamaño del texto, el contraste, la apariencia, la navegación con teclado y las opciones de lectura.'
+    }
+  ]
+
+  return (
+    <section
+      className="information-page help-page"
+      aria-labelledby="help-title"
+    >
+      <header className="help-hero">
+        <div className="help-hero-emblem">
+          <Icon name="book" size={38} />
+        </div>
+
+        <p className="help-eyebrow">
+          ✦ UMBRA · ARCHIVO DE CONOCIMIENTO ✦
+        </p>
+
+        <h2 id="help-title">
+          Centro de ayuda
+        </h2>
+
+        <p className="help-hero-description">
+          Toda leyenda comienza con una pregunta.
+          Descubre cómo explorar UMBRA, crear personajes
+          y conservar tus historias.
+        </p>
+
+        <div className="help-ornament" aria-hidden="true">
+          <span>✧</span>
+        </div>
+      </header>
+
+      <section
+        className="help-start"
+        aria-labelledby="help-start-title"
+      >
+        <div className="help-section-heading">
+          <p className="help-eyebrow">
+            ✦ COMIENZA TU AVENTURA
+          </p>
+
+          <h3 id="help-start-title">
+            Explora UMBRA
+          </h3>
+        </div>
+
+        <div className="help-navigation-grid">
+          <Link className="help-navigation-card" to="/registro">
+            <span className="help-navigation-icon">
+              <Icon name="user-plus" size={25} />
+            </span>
+
+            <strong>Crear una cuenta</strong>
+
+            <span>
+              Regístrate para empezar a crear personajes.
+            </span>
+
+            <span className="help-card-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+
+          <Link className="help-navigation-card" to="/biblioteca">
+            <span className="help-navigation-icon">
+              <Icon name="book" size={25} />
+            </span>
+
+            <strong>Mi biblioteca</strong>
+
+            <span>
+              Consulta y organiza tus personajes.
+            </span>
+
+            <span className="help-card-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+
+          <Link className="help-navigation-card" to="/inspiracion">
+            <span className="help-navigation-icon">
+              <Icon name="sparkle" size={25} />
+            </span>
+
+            <strong>Inspiración</strong>
+
+            <span>
+              Descubre ideas para nuevas historias.
+            </span>
+
+            <span className="help-card-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <section
+        className="help-faq"
+        aria-labelledby="help-faq-title"
+      >
+        <div className="help-section-heading">
+          <p className="help-eyebrow">
+            ✧ GUÍA DEL AVENTURERO
+          </p>
+
+          <h3 id="help-faq-title">
+            Preguntas frecuentes
+          </h3>
+
+          <p>
+            Selecciona una pregunta para descubrir su respuesta.
+          </p>
+        </div>
+
+        <div className="help-questions">
+          {questions.map((item, index) => (
+            <details className="help-question" key={item.question}>
+              <summary>
+                <span className="help-question-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <span className="help-question-title">
+                  {item.question}
+                </span>
+
+                <span
+                  className="help-question-indicator"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+
+              <div className="help-answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <footer className="help-footer">
+        <p className="help-eyebrow">
+          ✦ TU HISTORIA CONTINÚA
+        </p>
+
+        <h3>
+          Personaliza tu aventura
+        </h3>
+
+        <p>
+          Adapta la apariencia y la lectura de UMBRA
+          a tus necesidades.
+        </p>
+
+        <div className="help-footer-actions">
+          <Link className="primary-button" to="/accesibilidad">
+            <Icon name="contrast" size={19} />
+            Accesibilidad
+          </Link>
+
+          <Link className="secondary-button" to="/inicio">
+            <Icon name="home" size={19} />
+            Volver a Inicio
+          </Link>
+        </div>
+      </footer>
+    </section>
+  )
 }
+
 
 
 export function Privacy() {

@@ -18,6 +18,7 @@ export const mainTabs = [
 export const pageTitles = {
   ...Object.fromEntries(menuItems.map(item => [item.path, item.label])),
   '/registro': 'Crear cuenta', '/recuperar': 'Recuperar acceso', '/privacidad': 'Privacidad y uso',
+  '/accesibilidad': 'Accesibilidad',
   '/accesibilidad/texto': 'Tamaño de texto', '/accesibilidad/contraste': 'Modo de contraste',
   '/accesibilidad/lectura': 'Lectores de pantalla', '/accesibilidad/teclado': 'Navegación por teclado',
   '/accesibilidad/apariencia': 'Personalización visual',

@@ -13,8 +13,10 @@ Edición del **28/11/2026**, basada en el frontend del repositorio.
 
 ## Qué cubre esta edición
 
-- Capturas actuales de Inicio, Biblioteca e Inspiración con datos ficticios, y enlaces a los repositorios y al archivo SQL.
+- Capturas actuales de Inicio, Biblioteca, Inspiración, Ayuda HTML y Accesibilidad con datos ficticios, y enlaces a los repositorios y al archivo SQL.
 - Portada y acciones según la sesión, cabecera con cierre de sesión y diseño de las pantallas de fichas, editor y Perfil.
+- Menú de la cabecera, preguntas frecuentes en React y guía HTML con estilos propios.
+- Accesibilidad con sesión desde Perfil o Ayuda, valores activos por perfil y enlaces de vuelta.
 - Privacidad y uso desde Perfil, con el alcance de la sesión, la visibilidad, las preferencias y las copias.
 - Sesión de Spring Boot y acceso a las funciones que requieren cuenta.
 - Biblioteca privada en MariaDB, catálogo público, filtros compartidos y rutas de detalle según la propiedad de la ficha.

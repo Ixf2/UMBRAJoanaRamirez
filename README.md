@@ -60,6 +60,14 @@ Las capturas usan datos ficticios. / Screenshots use sample data.
   <a href="public/images/web/privacidad.png"><img src="public/images/web/privacidad.png" alt="Privacidad y uso / Privacy and use" width="400"></a>
 </p>
 
+### Menú y ayuda / Menu and help
+
+<p align="center">
+  <a href="public/images/web/menu.png"><img src="public/images/web/menu.png" alt="Menú de la cabecera / Header menu" width="400"></a>
+  <a href="public/images/web/ayuda_app.png"><img src="public/images/web/ayuda_app.png" alt="Preguntas frecuentes / In-app FAQ" width="400"></a>
+  <a href="public/images/web/ayuda.png"><img src="public/images/web/ayuda.png" alt="Centro de ayuda HTML / HTML help centre" width="400"></a>
+</p>
+
 ### Accesibilidad y personalización / Accessibility and customisation
 
 <p align="center">
@@ -102,7 +110,9 @@ Abre la URL que muestre Vite. Si PowerShell bloquea `npm.ps1`, utiliza `npm.cmd 
 
 La portada muestra el castillo de UMBRA y ofrece **Iniciar sesión** y **Crear cuenta** a visitantes. Con sesión activa, muestra accesos a **Explorar mi biblioteca** y **Crear personaje**, además de hasta tres fichas recientes. El menú de la cabecera da acceso a las secciones y añade un botón para cerrar sesión cuando hay una cuenta activa. La barra inferior enlaza con Inicio, Biblioteca, Inspiración y Perfil.
 
-Biblioteca agrupa la búsqueda, los filtros y la ordenación antes de las fichas. El detalle propio reúne las acciones de la ficha y el detalle público de otros usuarios se consulta en una vista de solo lectura. Perfil muestra la identidad de la cuenta, el recuento de personajes, favoritos, privados y públicos propios, las copias JSON y los accesos a **Accesibilidad** y **Privacidad y uso**.
+Biblioteca agrupa la búsqueda, los filtros y la ordenación antes de las fichas. El detalle propio separa el retrato y los datos básicos de las secciones de historia, personalidad, rasgos y atributos, y reúne las acciones al final y el detalle público de otros usuarios se consulta en una vista de solo lectura. Perfil muestra la identidad de la cuenta, el recuento de personajes, favoritos, privados y públicos propios, las copias JSON y los accesos a **Accesibilidad** y **Privacidad y uso**.
+
+En el menú de la cabecera, **Ayuda** abre las preguntas frecuentes de la aplicación en `/ayuda`. **Ayuda HTML** abre una guía estática en `/ayuda.html` con instrucciones de cuenta, personajes, Inspiración y accesibilidad. Ambas se pueden consultar como visitante.
 
 ### Crear y consultar personajes
 
@@ -117,11 +127,11 @@ Biblioteca agrupa la búsqueda, los filtros y la ordenación antes de las fichas
 
 ### Sesión y accesibilidad
 
-Al abrir UMBRA se consulta `GET /api/auth/me`. Si devuelve 401, la aplicación continúa como visitante. Si falla la petición, se muestra un aviso. Biblioteca, editor, Inspiración y Perfil redirigen a inicio de sesión cuando no hay una sesión activa. Inicio, ayuda, privacidad, accesibilidad y la ruta directa de detalle público siguen disponibles. La respuesta del servidor determina si se puede consultar una ficha pública.
+Al abrir UMBRA se consulta `GET /api/auth/me`. Si devuelve 401, la aplicación continúa como visitante. Si falla la petición, se muestra un aviso. Biblioteca, editor, Inspiración y Perfil redirigen a inicio de sesión cuando no hay una sesión activa. Accesibilidad también requiere sesión. Inicio, ayuda, privacidad y la ruta directa de detalle público siguen disponibles. La respuesta del servidor determina si se puede consultar una ficha pública.
 
 La sesión depende de las cookies de Spring Boot. La casilla **Recordarme** permanece en el formulario y la petición de login envía correo y contraseña. **Recuperar acceso** todavía usa el sistema de cuentas locales antiguo y solo puede recuperar esas cuentas. El backend determina los permisos efectivos.
 
-En **Menú → Accesibilidad** puedes ajustar el tamaño del texto, contraste, anuncios de navegación, lectura en voz alta, foco de teclado, tema, tamaño de controles, acento y movimiento reducido. Puedes consultar los atajos de teclado desde el mismo menú. Los ajustes se guardan por perfil y origen en `localStorage`, con un perfil independiente para visitantes. La lectura usa las voces del navegador o dispositivo y se detiene al abandonar la ficha. El diseño se adapta a móvil, tablet desde 768 px y escritorio desde 1200 px.
+Abre **Perfil → Ajustes y preferencias → Preferencias de accesibilidad** o **Menú → Ayuda → Abrir Accesibilidad** con sesión iniciada. Si eres visitante, el botón de Ayuda abre el inicio de sesión. El panel muestra los valores activos y permite restablecer los ajustes del perfil. Cada sección incluye un enlace de vuelta. Puedes ajustar el tamaño del texto, contraste, anuncios de navegación, lectura en voz alta, foco de teclado, tema, tamaño de controles, acento y movimiento reducido. Puedes consultar los atajos de teclado desde el mismo menú. Los ajustes se guardan por perfil y origen en `localStorage`, con un perfil independiente para visitantes. La lectura usa las voces del navegador o dispositivo y se detiene al abandonar la ficha. El diseño se adapta a móvil, tablet desde 768 px y escritorio desde 1200 px.
 
 ### Copias JSON y migración
 
@@ -166,7 +176,7 @@ El editor guarda primero la ficha y después sube el archivo cuando hay uno nuev
 | `npm run lint` | Comprueba reglas de JavaScript, JSX y hooks. |
 | `npm run test:browser` | Ejecuta un recorrido de la versión local anterior. Aún espera su flujo de registro y recuperación, por lo que no valida la integración actual con Spring Boot. |
 
-Para publicar, sirve `dist/` por HTTPS, dirige `/api` a Spring Boot en el mismo origen y devuelve `index.html` para las rutas internas de React. La PWA usa `/inicio` como entrada, iconos de 192 y 512 px y actualización automática. El service worker precachea recursos estáticos de la interfaz y excluye `/api/` del fallback de navegación. La sesión, las fichas y los retratos del backend requieren conexión.
+Para publicar, sirve `dist/` por HTTPS, dirige `/api` a Spring Boot en el mismo origen y sirve `/ayuda.html` y `/ayuda.css` como archivos estáticos y devuelve `index.html` para las rutas internas de React. La PWA usa `/inicio` como entrada, iconos de 192 y 512 px y actualización automática. El service worker precachea recursos estáticos de la interfaz y excluye `/api/` del fallback de navegación. La sesión, las fichas y los retratos del backend requieren conexión.
 
 La interfaz utiliza imágenes WebP y fuentes locales WOFF2 con `font-display: swap`. Los originales PNG y TTF se conservan como recursos. El [conversor de fuentes](scripts/convertir-fuentes.mjs) se puede ejecutar desde la raíz con `node scripts/convertir-fuentes.mjs`. Consulta las imágenes y licencias del proyecto. [Recursos gráficos](public/images/ASSETS.md) · [Licencia](LICENSE)
 
@@ -201,7 +211,9 @@ Open the URL printed by Vite. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` a
 
 The castle cover offers **Iniciar sesión** (Sign in) and **Crear cuenta** (Create account) to visitors. Once signed in, Home links to **Explorar mi biblioteca** (Explore my library) and **Crear personaje** (Create character) and shows up to three recent sheets. The header menu provides access to the sections and the header adds a sign-out button for signed-in users. The bottom navigation links to Home, Library, Inspiration, and Profile.
 
-Library groups search, filters, and sorting above the sheets. Your character detail provides sheet actions, and other users' public sheets open in a read-only view. Profile shows account details, totals for all, favorite, private, and owned public characters, JSON backups, and links to **Accesibilidad** (Accessibility) and **Privacidad y uso** (Privacy and use).
+Library groups search, filters, and sorting above the sheets. Your character detail separates the portrait and basic information from story, personality, traits, and attributes, with sheet actions below, and other users' public sheets open in a read-only view. Profile shows account details, totals for all, favorite, private, and owned public characters, JSON backups, and links to **Accesibilidad** (Accessibility) and **Privacidad y uso** (Privacy and use).
+
+In the header menu, **Ayuda** (Help) opens the in-app FAQ at `/ayuda`. **Ayuda HTML** (HTML Help) opens a static guide at `/ayuda.html` covering accounts, characters, Inspiration, and accessibility. Both are available to visitors.
 
 ### Create and browse characters
 
@@ -216,11 +228,11 @@ Library groups search, filters, and sorting above the sheets. Your character det
 
 ### Sessions and accessibility
 
-On startup, UMBRA calls `GET /api/auth/me`. A 401 response opens the app in visitor mode. A failed request displays a notice. The library, editor, Inspiration, and Profile redirect to sign-in when there is no active session. Home, help, privacy, accessibility, and the direct public-detail route remain available. The server response determines whether a public sheet can be viewed.
+On startup, UMBRA calls `GET /api/auth/me`. A 401 response opens the app in visitor mode. A failed request displays a notice. The library, editor, Inspiration, and Profile redirect to sign-in when there is no active session. Accessibility also requires sign-in. Home, help, privacy, and the direct public-detail route remain available. The server response determines whether a public sheet can be viewed.
 
 Spring Boot cookies manage the session. The **Recordarme** (Remember me) checkbox is still shown, and the login request sends email and password. **Recuperar acceso** (Recover access) still uses the legacy local account system and only recovers those accounts. The backend determines effective permissions.
 
-Under **Menú → Accesibilidad** (Menu → Accessibility), adjust text size, contrast, navigation announcements, read-aloud, keyboard focus, theme, control size, accent, and reduced motion. The same menu includes a keyboard guide. Preferences are stored per profile and origin in `localStorage`, with a separate visitor profile. Read-aloud uses browser or device voices and stops when you leave the sheet. The layout adapts to mobile, tablets from 768 px, and desktops from 1200 px.
+Open **Perfil → Ajustes y preferencias → Preferencias de accesibilidad** (Profile → Settings and preferences → Accessibility preferences) or **Menú → Ayuda → Abrir Accesibilidad** (Menu → Help → Open Accessibility) while signed in. The Help button takes visitors to sign-in. The settings page shows the current values, allows you to reset your profile’s preferences, and provides a back link on each screen. You can adjust text size, contrast, navigation announcements, read-aloud, keyboard focus, theme, control size, accent, and reduced motion. The same menu includes a keyboard guide. Preferences are stored per profile and origin in `localStorage`, with a separate visitor profile. Read-aloud uses browser or device voices and stops when you leave the sheet. The layout adapts to mobile, tablets from 768 px, and desktops from 1200 px.
 
 ### JSON backups and migration
 
@@ -256,7 +268,7 @@ The editor saves the sheet first and then uploads the file if a new one is attac
 | `npm run lint` | Checks JavaScript, JSX, and React Hooks rules. |
 | `npm run test:browser` | Runs a workflow for the previous local version. It still expects that version's registration and recovery flow, so it does not validate the current Spring Boot integration. |
 
-To deploy, serve `dist/` over HTTPS, route `/api` to Spring Boot on the same origin, and return `index.html` for internal React routes. The PWA uses `/inicio` as its entry point, 192 and 512 px icons, and automatic updates. The service worker precaches static interface assets and excludes `/api/` from the navigation fallback. Sessions, character sheets, and backend portraits require a connection.
+To deploy, serve `dist/` over HTTPS, route `/api` to Spring Boot on the same origin, and serve `/ayuda.html` and `/ayuda.css` as static files, and return `index.html` for internal React routes. The PWA uses `/inicio` as its entry point, 192 and 512 px icons, and automatic updates. The service worker precaches static interface assets and excludes `/api/` from the navigation fallback. Sessions, character sheets, and backend portraits require a connection.
 
 The interface uses WebP images and local WOFF2 fonts with `font-display: swap`. The original PNG and TTF assets are retained. Run the [font converter](scripts/convertir-fuentes.mjs) from the project root with `node scripts/convertir-fuentes.mjs`. [Image assets](public/images/ASSETS.md) · [License](LICENSE)
 
