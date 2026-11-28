@@ -4,8 +4,8 @@ export const menuItems = [
   { label: 'Crear personaje', path: '/crear-personaje' },
   { label: 'Inspiración', path: '/inspiracion', icon: 'sparkle' },
   { label: 'Perfil', path: '/perfil', icon: 'user' },
-  { label: 'Ayuda', path: '/ayuda' },
-  { label: 'Accesibilidad', path: '/accesibilidad' },
+  { label: 'Ayuda', path: '/ayuda', icon: 'help' },
+  { label: 'Ayuda HTML', path: '/ayuda.html', icon: 'book' },
   { label: 'Iniciar sesión', path: '/login' },
 ]
 

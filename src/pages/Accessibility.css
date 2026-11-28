@@ -291,6 +291,34 @@
   font: inherit;
 }
 
+
+.accessibility-page .settings-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--gold);
+  font-size: calc(14px * var(--text-scale));
+  text-decoration: none;
+}
+
+.accessibility-page .settings-back:hover {
+  border-color: var(--gold);
+  background: var(--surface-raised);
+}
+
+.accessibility-page .settings-back:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
 @media (max-width: 350px) {
   .settings-menu-item {
     gap: 8px;

@@ -142,21 +142,58 @@ export default function Header({
           className="header-popover"
           aria-label="Menú de secciones"
         >
-          {menuItems
-            .filter(item => !user || item.path !== '/login')
-            .map(item => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
 
-          <button type="button" onClick={closeMenu}>
-            Cerrar menú
-          </button>
+          <div className="header-menu-heading">
+            <Icon name="crest" size={24} />
+
+            <div>
+              <strong>UMBRA</strong>
+              <span>✦ EXPLORA TU UNIVERSO</span>
+            </div>
+          </div>
+
+
+          <div className="header-menu-links">
+            {menuItems
+              .filter(item => !user || item.path !== '/login')
+              .map(item =>
+                item.path === '/ayuda.html' ? (
+                  <a
+                    key={item.path}
+                    href="/ayuda.html"
+                    className="header-menu-link"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <Icon name="book" size={19} />
+                    <span>{item.label}</span>
+                    <Icon name="chevron" size={16} />
+                  </a>
+                ) : (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `header-menu-link${isActive ? ' active' : ''}`
+                    }
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.icon ? (
+                      <Icon name={item.icon} size={19} />
+                    ) : (
+                      <Icon name="sparkle" size={19} />
+                    )}
+                    <span>{item.label}</span>
+                    <Icon name="chevron" size={16} />
+                  </NavLink>
+                )
+              )}
+          </div>
+
+
+          <p className="header-menu-footer">
+            ✧ Cada alma tiene una historia ✧
+          </p>
+
         </nav>
       )}
 

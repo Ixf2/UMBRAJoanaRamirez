@@ -130,7 +130,7 @@ export default function CharacterDetail({
     `${character.race}. ${character.type}. Nivel ${character.level}`,
     character.realm,
     character.story,
-    `Rasgos: ${character.traits.join(', ')}`,
+    `Rasgos: ${(character.traits || []).join(', ')}`,
     ...attributeNames.map(
       (name, index) =>
         `${name}: ${character.stats[index]}`
@@ -148,88 +148,119 @@ export default function CharacterDetail({
         to={returnTo}
       >
         <Icon name="back" size={18} />
-
         {returnTo === '/inicio'
           ? 'Volver a Inicio'
           : 'Volver a Biblioteca'}
       </Link>
 
-      <Portrait character={character} />
+      <div className="character-detail-layout">
+        <aside className="character-detail-sidebar">
+          <Portrait character={character} />
 
-      <p className="character-detail-summary">
-        {character.race} · {character.type} · Nivel {character.level}
-      </p>
 
-      <p className="character-detail-origin">
-        Visibilidad:{' '}
-        {character.visibility === 'publico'
-          ? 'Público'
-          : 'Privado'}
-      </p>
+          <div className="character-detail-identity">
+            <p className="character-detail-kicker">
+              ✦ CRÓNICAS DE UMBRA ✦
+            </p>
 
-      {character.realm && (
-        <p className="character-detail-origin">
-          {character.realm}
-        </p>
-      )}
+            <h2 className="character-detail-name">
+              {character.name}
+            </h2>
 
-      <section
-        className="character-detail-section"
-        aria-labelledby="character-story-title"
-      >
-        <h2 id="character-story-title">Historia</h2>
-
-        <p className="character-story">
-          {character.story || 'Esta historia está por escribir.'}
-        </p>
-      </section>
-
-      {character.personality && (
-        <section className="character-detail-section">
-          <h2>Personalidad</h2>
-          <p className="character-story">
-            {character.personality}
-          </p>
-        </section>
-      )}
-
-      {preferences.readAloud && (
-        <ReadAloud
-          text={readingText}
-          rate={preferences.readingRate}
-        />
-      )}
-
-      {character.traits.length > 0 && (
-        <section
-          className="character-detail-section"
-          aria-labelledby="character-traits-title"
-        >
-          <h2 id="character-traits-title">Rasgos</h2>
-
-          <ul className="trait-list">
-            {character.traits.map(trait => (
-              <li key={trait}>{trait}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section
-        className="character-detail-section"
-        aria-labelledby="character-stats-title"
-      >
-        <h2 id="character-stats-title">Atributos</h2>
-
-        <dl className="attribute-grid">
-          {attributeNames.map((name, index) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{character.stats[index]}</dd>
+            <div className="character-detail-ornament" aria-hidden="true">
+              <span>✧</span>
             </div>
-          ))}
-        </dl>
-      </section>
+          </div>
+
+
+          <p className="character-detail-summary">
+            {character.race} · {character.type} · Nivel {character.level}
+          </p>
+
+          <p className="character-detail-origin">
+            Visibilidad:{' '}
+            {character.visibility === 'publico'
+              ? 'Público'
+              : 'Privado'}
+          </p>
+
+          {character.realm && (
+            <p className="character-detail-origin">
+              {character.realm}
+            </p>
+          )}
+        </aside>
+
+        <div className="character-detail-content">
+          <section
+            className="character-detail-section"
+            aria-labelledby="character-story-title"
+          >
+            <h2 id="character-story-title">
+              Historia
+            </h2>
+
+            <p className="character-story">
+              {character.story ||
+                'Esta historia está por escribir.'}
+            </p>
+          </section>
+
+          {character.personality && (
+            <section className="character-detail-section">
+              <h2>Personalidad</h2>
+
+              <p className="character-story">
+                {character.personality}
+              </p>
+            </section>
+          )}
+
+          {preferences.readAloud && (
+            <ReadAloud
+              text={readingText}
+              rate={preferences.readingRate}
+            />
+          )}
+
+          {(character.traits || []).length > 0 && (
+            <section
+              className="character-detail-section"
+              aria-labelledby="character-traits-title"
+            >
+              <h2 id="character-traits-title">
+                Rasgos
+              </h2>
+
+              <ul className="trait-list">
+                {character.traits.map(trait => (
+                  <li key={trait}>
+                    {trait}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section
+            className="character-detail-section"
+            aria-labelledby="character-stats-title"
+          >
+            <h2 id="character-stats-title">
+              Atributos
+            </h2>
+
+            <dl className="attribute-grid">
+              {attributeNames.map((name, index) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{character.stats[index]}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      </div>
 
       <div className="action-stack">
         <button
@@ -249,7 +280,9 @@ export default function CharacterDetail({
           to={`/personaje/${encodeURIComponent(character.id)}/editar`}
           aria-disabled={pending}
           onClick={event => {
-            if (pending) event.preventDefault()
+            if (pending) {
+              event.preventDefault()
+            }
           }}
         >
           Editar personaje
