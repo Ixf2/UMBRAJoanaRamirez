@@ -39,27 +39,27 @@ export default function Login({ onLogin }) {
   }
 
   return <section className="login-page" aria-labelledby="login-title">
-    
-<div className="login-art" aria-hidden="true">
-  <div className="login-art-content">
-    <p className="login-art-eyebrow">
-      ✦ UMBRA · TUS HISTORIAS
-    </p>
 
-    <h2>
-      Donde nacen las leyendas.
-    </h2>
+    <div className="login-art" aria-hidden="true">
+      <div className="login-art-content">
+        <p className="login-art-eyebrow">
+          ✦ UMBRA · TUS HISTORIAS
+        </p>
 
-    <p>
-      Explora nuevos mundos, crea personajes
-      y escribe historias que perduren.
-    </p>
+        <h2>
+          Donde nacen las leyendas.
+        </h2>
 
-    <span className="login-art-signature">
-      ✧ Cada alma tiene una historia ✧
-    </span>
-  </div>
-</div>
+        <p>
+          Explora nuevos mundos, crea personajes
+          y escribe historias que perduren.
+        </p>
+
+        <span className="login-art-signature">
+          ✧ Cada alma tiene una historia ✧
+        </span>
+      </div>
+    </div>
 
     <div className="login-intro">
       <Icon name="sigil" size={60} />

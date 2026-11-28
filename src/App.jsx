@@ -52,16 +52,16 @@ function Workspace({ user, onLogin, onLogout, accountError }) {
   const editing = /^\/personaje\/[^/]+\/editar$/.test(path)
   const publicDetail = /^\/personajes-publicos\/[^/]+$/.test(path)
 
-  
-const page = pageTitles[path] || (
-  detailMatch
-    ? character?.name || 'Ficha de personaje'
-    : editing
-      ? 'Editar personaje'
-      : publicDetail
-        ? 'Ficha de personaje público'
-        : 'Página no encontrada'
-)
+
+  const page = pageTitles[path] || (
+    detailMatch
+      ? character?.name || 'Ficha de personaje'
+      : editing
+        ? 'Editar personaje'
+        : publicDetail
+          ? 'Ficha de personaje público'
+          : 'Página no encontrada'
+  )
 
 
   const isLogin = path === '/login'
@@ -96,13 +96,13 @@ const page = pageTitles[path] || (
         Saltar al contenido
       </a>
 
-      
-<Header
-  login={isLogin}
-  user={user}
-  onLogout={onLogout}
-  onNotify={() => setNotificationsOpen(true)}
-/>
+
+      <Header
+        login={isLogin}
+        user={user}
+        onLogout={onLogout}
+        onNotify={() => setNotificationsOpen(true)}
+      />
 
 
       <ConnectionStatus />

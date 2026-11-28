@@ -12,7 +12,6 @@ Las capturas usan datos ficticios. / Screenshots use sample data.
 
 <p align="center">
   <a href="public/images/web/inicio_visitante.png"><img src="public/images/web/inicio_visitante.png" alt="Inicio como visitante / Visitor home" width="400"></a>
-  <a href="public/images/web/inicio.png"><img src="public/images/web/inicio.png" alt="Inicio con sesión / Signed-in home" width="400"></a>
 </p>
 
 ### Autenticación / Authentication
@@ -32,7 +31,6 @@ Las capturas usan datos ficticios. / Screenshots use sample data.
 ### Consulta, edición y eliminación / Viewing, editing and deletion
 
 <p align="center">
-  <a href="public/images/web/biblioteca2.png"><img src="public/images/web/biblioteca2.png" alt="Detalle del personaje / Character details" width="400"></a>
   <a href="public/images/web/biblioteca_eliminar.png"><img src="public/images/web/biblioteca_eliminar.png" alt="Confirmación de eliminación / Deletion confirmation" width="400"></a>
 </p>
 
