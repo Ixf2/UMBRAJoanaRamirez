@@ -6,10 +6,13 @@
 
 ## Capturas web / Web screenshots
 
+Las capturas usan datos ficticios. / Screenshots use sample data.
+
 ### Inicio / Home
 
 <p align="center">
-  <a href="public/images/web/inicio.png"><img src="public/images/web/inicio.png" alt="Pantalla de inicio de UMBRA / UMBRA home screen" width="900"></a>
+  <a href="public/images/web/inicio_visitante.png"><img src="public/images/web/inicio_visitante.png" alt="Inicio como visitante / Visitor home" width="400"></a>
+  <a href="public/images/web/inicio.png"><img src="public/images/web/inicio.png" alt="Inicio con sesión / Signed-in home" width="400"></a>
 </p>
 
 ### Autenticación / Authentication
@@ -38,6 +41,13 @@
   <a href="public/images/web/biblioteca4.png"><img src="public/images/web/biblioteca4.png" alt="Estadísticas y retrato / Statistics and portrait" width="400"></a>
 </p>
 
+### Creación y ficha pública / Creation and public detail
+
+<p align="center">
+  <a href="public/images/web/crear.png"><img src="public/images/web/crear.png" alt="Crear personaje / Create character" width="400"></a>
+  <a href="public/images/web/publico.png"><img src="public/images/web/publico.png" alt="Ficha pública / Public character sheet" width="400"></a>
+</p>
+
 ### Inspiración y generación / Inspiration and generation
 
 <p align="center">
@@ -45,10 +55,11 @@
   <a href="public/images/web/generador1.png"><img src="public/images/web/generador1.png" alt="Datos del personaje generado / Generated character data" width="400"></a>
 </p>
 
-### Perfil / Profile
+### Perfil y privacidad / Profile and privacy
 
 <p align="center">
-  <a href="public/images/web/perfil.png"><img src="public/images/web/perfil.png" alt="Perfil de usuario / User profile" width="720"></a>
+  <a href="public/images/web/perfil.png"><img src="public/images/web/perfil.png" alt="Perfil de usuario / User profile" width="400"></a>
+  <a href="public/images/web/privacidad.png"><img src="public/images/web/privacidad.png" alt="Privacidad y uso / Privacy and use" width="400"></a>
 </p>
 
 ### Accesibilidad y personalización / Accessibility and customisation
@@ -89,6 +100,12 @@ npm run dev
 
 Abre la URL que muestre Vite. Si PowerShell bloquea `npm.ps1`, utiliza `npm.cmd ci` y `npm.cmd run dev`. El proxy de Vite reenvía `/api` a `http://localhost:8080`, conserva la ruta y utiliza `changeOrigin: true`. Los servicios usan URLs relativas. Si el backend escucha en otra dirección, ajusta el destino en [vite.config.js](vite.config.js) y reinicia Vite. La variable `VITE_API_URL` de [.env.development](.env.development) está declarada y los servicios actuales usan el proxy.
 
+### Inicio y navegación
+
+La portada muestra el castillo de UMBRA y ofrece **Iniciar sesión** y **Crear cuenta** a visitantes. Con sesión activa, muestra accesos a **Explorar mi biblioteca** y **Crear personaje**, además de hasta tres fichas recientes. El menú de la cabecera da acceso a las secciones y añade un botón para cerrar sesión cuando hay una cuenta activa. La barra inferior enlaza con Inicio, Biblioteca, Inspiración y Perfil.
+
+Biblioteca agrupa la búsqueda, los filtros y la ordenación antes de las fichas. El detalle propio reúne las acciones de la ficha y el detalle público de otros usuarios se consulta en una vista de solo lectura. Perfil muestra la identidad de la cuenta, el recuento de personajes, favoritos, privados y públicos propios, las copias JSON y los accesos a **Accesibilidad** y **Privacidad y uso**.
+
 ### Crear y consultar personajes
 
 1. Abre **Iniciar sesión → Crear cuenta**. Tras registrarte, inicia sesión con tu correo y contraseña.
@@ -96,7 +113,7 @@ Abre la URL que muestre Vite. Si PowerShell bloquea `npm.ps1`, utiliza `npm.cmd 
 3. Selecciona la **visibilidad**. Una ficha privada aparece en **Mis personajes privados**. Una pública aparece en el catálogo público cuando la devuelve el servidor. Tu ficha pública abre el detalle editable de tu biblioteca. Las fichas públicas de otras personas se abren en un detalle de solo lectura.
 4. Desde tu ficha puedes editar, marcar como favorita, duplicar o eliminar con confirmación. Al duplicar se crea una ficha nueva sin favorito y se conserva la elección de retrato incluido o iniciales. La imagen subida a la ficha original no se copia.
 
-**Inspiración** genera una combinación editable y permite fijar campos, regenerarlos por separado y recuperar la idea anterior. Puedes guardar la idea en el servidor desde la propia pantalla. Si subes un retrato allí, se usa para la vista previa. Para guardarlo en el servidor, adjúntalo desde **Crear personaje** o **Editar**.
+**Inspiración** genera una combinación editable y permite fijar campos, regenerarlos por separado y recuperar la idea anterior. Los cambios manuales fijan el campo automáticamente. **Guardar personaje** crea la ficha y, si has adjuntado un retrato, lo sube en una petición aparte. Al completar el guardado, vuelves a Biblioteca.
 
 **Biblioteca** comparte la búsqueda por nombre, clase, raza u origen y la ordenación por nombre, nivel o identificador descendente entre las secciones privada y pública. La búsqueda ignora tildes y mayúsculas. **Solo favoritos** filtra únicamente la sección privada. Los parámetros `q`, `class`, `favorites` y `sort` se guardan en la URL. El catálogo público muestra el total de resultados y estados de carga, error y lista vacía.
 
@@ -115,7 +132,7 @@ En **Menú → Accesibilidad** puedes ajustar el tamaño del texto, contraste, a
 - La importación compara nombre normalizado, clase, raza, nivel e historia para omitir fichas equivalentes. Crea las demás con identificadores nuevos, intenta subir los retratos incrustados compatibles y muestra un resumen con importadas, omitidas, imágenes y errores. Si falla un retrato, la ficha creada se conserva.
 - Las copias antiguas se importan manualmente. El validador actual conserva los campos del formato local original. Al importar se aplican los valores predeterminados de personalidad, visibilidad privada y categoría 1. La copia está pensada para trasladar fichas y excluye cuentas, credenciales y preferencias.
 
-### 3. Repositorios
+### Repositorios
 
 | Componente | Tecnología | Repositorio |
 | --- | --- | --- |
@@ -182,6 +199,12 @@ npm run dev
 
 Open the URL printed by Vite. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` and `npm.cmd run dev`. Vite forwards `/api` to `http://localhost:8080`, preserving the path and using `changeOrigin: true`. The services use relative URLs. If the backend listens elsewhere, update the target in [vite.config.js](vite.config.js) and restart Vite. [.env.development](.env.development) declares `VITE_API_URL`, and the current services use the proxy.
 
+### Home and navigation
+
+The castle cover offers **Iniciar sesión** (Sign in) and **Crear cuenta** (Create account) to visitors. Once signed in, Home links to **Explorar mi biblioteca** (Explore my library) and **Crear personaje** (Create character) and shows up to three recent sheets. The header menu provides access to the sections and the header adds a sign-out button for signed-in users. The bottom navigation links to Home, Library, Inspiration, and Profile.
+
+Library groups search, filters, and sorting above the sheets. Your character detail provides sheet actions, and other users' public sheets open in a read-only view. Profile shows account details, totals for all, favorite, private, and owned public characters, JSON backups, and links to **Accesibilidad** (Accessibility) and **Privacidad y uso** (Privacy and use).
+
 ### Create and browse characters
 
 1. Open **Iniciar sesión → Crear cuenta** (Sign in → Create account). After registration, sign in with your email and password.
@@ -189,7 +212,7 @@ Open the URL printed by Vite. If PowerShell blocks `npm.ps1`, use `npm.cmd ci` a
 3. Choose **visibility**. A private sheet appears under **Mis personajes privados** (My private characters). A public sheet appears in the public catalog when returned by the server. Your own public entry opens your editable library detail. Public entries owned by someone else open a read-only detail page.
 4. From your sheet, you can edit, mark it as a favorite, duplicate it, or confirm deletion. Duplication creates a new sheet without the favorite flag and carries over the built-in portrait or initials selection. An uploaded image from the original sheet is excluded.
 
-**Inspiración** (Inspiration) generates an editable combination, lets you lock or reroll individual fields, and can restore the previous idea. You can save the idea to the server directly from this page. A portrait uploaded here is used for preview. To save the file to the server, attach it in **Crear personaje** (Create) or **Editar** (Edit).
+**Inspiración** (Inspiration) generates an editable combination, lets you lock or reroll individual fields, and can restore the previous idea. Manual changes automatically lock the field. **Guardar personaje** (Save character) creates the sheet and uploads an attached portrait in a separate request. After saving, you return to Library.
 
 **Biblioteca** (Library) shares name, class, race, and origin search across both sections, along with class filtering and sorting by name, level, or descending ID. Search ignores accents and case. **Solo favoritos** (Favorites only) applies to the private section. The URL preserves `q`, `class`, `favorites`, and `sort`. The public catalog displays a result count and loading, error, and empty states.
 

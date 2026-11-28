@@ -13,13 +13,14 @@ Edición del **28/11/2026**, basada en el frontend del repositorio.
 
 ## Qué cubre esta edición
 
-- Capturas de Inicio, Biblioteca e Inspiración y enlaces a los repositorios y al archivo SQL.
+- Capturas actuales de Inicio, Biblioteca e Inspiración con datos ficticios, y enlaces a los repositorios y al archivo SQL.
+- Portada y acciones según la sesión, cabecera con cierre de sesión y diseño de las pantallas de fichas, editor y Perfil.
 - Privacidad y uso desde Perfil, con el alcance de la sesión, la visibilidad, las preferencias y las copias.
 - Sesión de Spring Boot y acceso a las funciones que requieren cuenta.
 - Biblioteca privada en MariaDB, catálogo público, filtros compartidos y rutas de detalle según la propiedad de la ficha.
 - Creación, edición, duplicado, favoritos, eliminación y subida de retratos en una petición independiente.
 - Importación aditiva de copias JSON antiguas y alcance de la exportación actual.
-- Generación de personajes, preferencias locales de accesibilidad, diseño adaptable, imágenes WebP, fuentes WOFF2 y PWA.
+- Generación, edición y guardado con retrato desde Inspiración, preferencias locales de accesibilidad, diseño adaptable, imágenes WebP, fuentes WOFF2 y PWA.
 - Contrato HTTP que consume el frontend, proxy local, publicación y alcance de las pruebas.
 
 ## Abrir el proyecto del ZIP
@@ -37,8 +38,15 @@ Abre la dirección que muestre Vite y accede con tu cuenta. Puedes consultar tam
 
 ## Herramientas y verificación
 
-Los scripts versionados corresponden a la edición histórica. `generar_manual.py` contiene un temario, una fecha y una lista de fuentes antiguos. `exportar_pdf.mjs` conserva una fecha fija en el pie. Para esta edición se regeneraron los artefactos con herramientas temporales y se conservaron los scripts versionados.
+Desde la raíz del proyecto, genera el HTML y el manifiesto con Python. Para exportar el PDF, inicia Chrome o Edge en modo de depuración local con un perfil temporal. El exportador usa el puerto 9223 de forma predeterminada y admite otro mediante `UMBRA_PDF_CDP_PORT`. Ejecuta la verificación con Python y `lxml` antes de empaquetar.
 
-`verificar_manual.py` compara los hashes y los listados HTML con los originales y comprueba la presencia de las líneas visibles en el PDF. `empaquetar_manual.py` crea el ZIP a partir del manifiesto y comprueba su integridad. El archivo `package-lock.json` viaja en el ZIP para reproducir la instalación. Los listados del manual se concentran en código, configuración, pruebas y documentación de lectura.
+```powershell
+python documentacion/generar_manual.py --fecha 28/11/2026
+node documentacion/exportar_pdf.mjs
+python documentacion/verificar_manual.py
+python documentacion/empaquetar_manual.py
+```
+
+El generador combina la [plantilla del manual](plantilla_manual.html), las capturas y las descripciones del código. El verificador compara los hashes y cada línea del HTML con los originales y comprueba el texto del PDF. El ZIP incluye `package-lock.json` para reproducir la instalación.
 
 El manual refleja el contrato observado en el cliente. El código de Spring Boot, la configuración de MariaDB y las pruebas de extremo a extremo del backend quedan fuera de este repositorio.

@@ -12,7 +12,7 @@ originals = {entry['path'] for entry in manifest['files']}
 originals.add('package-lock.json')
 originals.update(path.relative_to(ROOT).as_posix() for path in (ROOT / 'public').rglob('*') if path.is_file())
 documentation_tools = [
-    'contenido_manual.json', 'generar_manual.py', 'exportar_pdf.mjs',
+    'contenido_manual.json', 'plantilla_manual.html', 'generar_manual.py', 'exportar_pdf.mjs',
     'verificar_manual.py', 'empaquetar_manual.py', 'manifiesto.json', 'verificacion.json', 'LEEME.md',
 ]
 entries = {}

@@ -32,11 +32,11 @@
     }
   },
   "src/pages/Home.jsx": {
-    "summary": "Presenta la portada y las fichas recientes de la cuenta.",
+    "summary": "Presenta la nueva portada y los accesos según el estado de la sesión.",
     "details": [
-      "Sin sesión muestra el estado de visitante y ofrece el acceso. Las fichas recibidas del servidor abren el detalle propio."
-    ],
-    "functions": {}
+      "La portada del castillo muestra accesos a registro e inicio de sesión para visitantes. Con sesión activa da acceso a la biblioteca y a la creación, y muestra hasta tres fichas recientes. La cabecera incorpora el cierre de sesión y la barra inferior enlaza con Inicio, Biblioteca, Inspiración y Perfil.",
+      "Ordena las fichas propias por updatedAt y muestra hasta tres tarjetas."
+    ]
   },
   "src/pages/Library.jsx": {
     "summary": "Muestra fichas privadas propias y el catálogo público.",
@@ -93,6 +93,7 @@
   "src/pages/Profile.jsx": {
     "summary": "Muestra la cuenta y gestiona exportación e importación.",
     "details": [
+      "Perfil reúne la identidad de la cuenta, los recuentos de fichas propias por visibilidad y de favoritos, las copias JSON y los enlaces a Accesibilidad y Privacidad y uso.",
       "Exporta el estado actual en JSON, valida el archivo elegido y pide confirmación antes de añadir fichas a MariaDB. Presenta recuentos y errores por ficha o imagen, y gestiona el cierre de sesión."
     ],
     "functions": {
@@ -133,18 +134,10 @@
     }
   },
   "src/components/header/Header.jsx": {
-    "summary": "Cabecera compartida con marca, menú de secciones y acceso a avisos o ayuda.",
-    "props": "onNotify abre los avisos; login adapta la cabecera del acceso; user permite ocultar Iniciar sesión cuando ya hay sesión.",
-    "state": "menuOpen indica si el menú está abierto. Las refs identifican la cabecera y su botón.",
+    "summary": "Muestra la marca, el menú, las notificaciones y el cierre de sesión.",
     "details": [
-      "Cierra el menú al elegir una sección, pulsar su botón de cierre, usar Escape o pulsar fuera de la cabecera.",
-      "aria-expanded y aria-controls describen el desplegable. El listener pointerdown se añade solo con el menú abierto y se limpia después."
-    ],
-    "functions": {
-      "Header": "Dibuja la cabecera y el menú de navegación.",
-      "closeOutside": "Detecta un clic o toque fuera y cierra el menú.",
-      "closeMenu": "Cierra el menú y devuelve el foco al botón que lo abre."
-    }
+      "El menú se cierra al pulsar fuera o al pulsar Escape. En las pantallas de acceso, la cabecera ofrece enlaces a Inicio y Ayuda."
+    ]
   },
   "src/components/bottomnavigation/BottomNavigation.jsx": {
     "summary": "Barra inferior para Inicio, Biblioteca, Inspiración y Perfil.",
@@ -158,13 +151,7 @@
     }
   },
   "src/components/hero/Hero.jsx": {
-    "summary": "Portada de Inicio con paisaje, mensaje de bienvenida y acceso al editor.",
-    "details": [
-      "El paisaje tiene un nombre accesible. Crear personaje es un Link a /crear-personaje, de modo que no necesita guardar estado ni recibir callbacks."
-    ],
-    "functions": {
-      "Hero": "Renderiza la portada y el acceso a crear una ficha."
-    }
+    "summary": "Muestra la portada del castillo con acciones según la sesión."
   },
   "src/components/charactercard/CharacterCard.jsx": {
     "summary": "Tarjeta reutilizable para fichas locales y públicas.",
@@ -504,13 +491,64 @@
     ],
     "functions": {}
   },
-  ".env.development": {
-    "summary": "Variable de entorno declarada para la dirección de la API.",
+  "public/fonts/Inter-OFL.txt": {
+    "summary": "Licencia de una fuente incluida en el proyecto."
+  },
+  "public/fonts/Cormorant-Garamond-OFL.txt": {
+    "summary": "Licencia de una fuente incluida en el proyecto."
+  },
+  "src/data/inspiration.js": {
+    "summary": "Catálogos narrativos y campos del generador.",
     "details": [
-      "VITE_API_URL=http://localhost:8080/api.",
-      "El servicio actual utiliza /api relativo sin leer import.meta.env; la dirección efectiva de desarrollo la fija el proxy de Vite."
+      "Incluye nombres, apellidos, orígenes, trasfondos, objetivos, secretos y etiquetas de inspirationFields."
     ],
     "functions": {}
+  },
+  "src/pages/CharacterDetail.css": {
+    "summary": "Da formato a la ficha, sus atributos y acciones.",
+    "details": [
+      "Redistribuye la ficha y los grupos de controles para tablet y pantallas estrechas."
+    ],
+    "functions": {}
+  },
+  "src/pages/CharacterDetail.jsx": {
+    "summary": "Muestra la ficha propia y sus acciones de edición.",
+    "details": [
+      "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor."
+    ],
+    "functions": {
+      "CharacterDetail": "Compone la ficha local.",
+      "ejecutar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
+      "duplicar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
+      "eliminar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
+      "cambiarFavorito": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor."
+    }
+  },
+  "src/pages/Inspiration.css": {
+    "summary": "Da formato al generador y sus campos editables.",
+    "details": [
+      "Adapta bloques y retratos al espacio de móvil y tablet."
+    ],
+    "functions": {}
+  },
+  "src/pages/Inspiration.jsx": {
+    "summary": "Permite generar, editar y guardar un personaje desde una misma pantalla.",
+    "details": [
+      "Inspiración fija los campos editados, permite regenerar valores y recuperar la idea anterior. Guardar personaje envía el borrador y, si hay un retrato adjunto, lo sube tras crear la ficha. Al completar la operación, vuelve a Biblioteca."
+    ],
+    "functions": {
+      "upload": "Valida el archivo y muestra la vista previa del retrato.",
+      "handleSave": "Prepara el archivo para enviarlo junto al borrador al flujo de guardado."
+    }
+  },
+  "src/pages/PublicCharacterDetail.jsx": {
+    "summary": "Consulta por ID los datos visibles de una ficha pública.",
+    "details": [
+      "Obtiene el DTO con api.js, muestra estados de carga y error, e imprime historia, personalidad y atributos en modo lectura."
+    ],
+    "functions": {
+      "PublicCharacterDetail": "Presenta el detalle público y sus estados de consulta."
+    }
   },
   "src/services/api.js": {
     "summary": "Centraliza autenticación HTTP, catálogo público y una función de consulta propia.",
@@ -526,70 +564,6 @@
       "cerrarSesion": "POST /api/auth/logout; lanza error si falla.",
       "obtenerMisPersonajes": "Usa rutas relativas. Login y me reciben la identidad de Spring Boot. El componente DatabaseCharacters conserva un acceso a /mios, mientras useCharacters usa personajesApi.js."
     }
-  },
-  "src/components/publiccharacters/PublicCharacters.jsx": {
-    "summary": "Carga el catálogo público y enlaza al detalle correspondiente.",
-    "details": [
-      "Normaliza texto para búsqueda y clase, aplica orden y comunica carga, error y cantidad. Compara IDs con las fichas propias para elegir entre el detalle editable y la consulta pública. Usa miniaturas remotas y tarjetas sin controles interactivos internos."
-    ],
-    "functions": {
-      "PublicCharacters": "Carga y representa las tarjetas públicas.",
-      "normalizar": "Normaliza texto para búsqueda y clase, aplica orden y comunica carga, error y cantidad. Compara IDs con las fichas propias para elegir entre el detalle editable y la consulta pública. Usa miniaturas remotas y tarjetas sin controles interactivos internos."
-    }
-  },
-  "src/pages/PublicCharacterDetail.jsx": {
-    "summary": "Consulta por ID los datos visibles de una ficha pública.",
-    "details": [
-      "Obtiene el DTO con api.js, muestra estados de carga y error, e imprime historia, personalidad y atributos en modo lectura."
-    ],
-    "functions": {
-      "PublicCharacterDetail": "Presenta el detalle público y sus estados de consulta."
-    }
-  },
-  "src/pages/CharacterDetail.jsx": {
-    "summary": "Muestra la ficha propia y sus acciones de edición.",
-    "details": [
-      "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor."
-    ],
-    "functions": {
-      "CharacterDetail": "Compone la ficha local.",
-      "ejecutar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
-      "duplicar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
-      "eliminar": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor.",
-      "cambiarFavorito": "Gestiona acciones asíncronas, lectura en voz alta, confirmación de borrado y retorno a la biblioteca. Duplicar crea otra ficha sin favorito y sin copiar el archivo del servidor."
-    }
-  },
-  "src/pages/CharacterDetail.css": {
-    "summary": "Da formato a la ficha, sus atributos y acciones.",
-    "details": [
-      "Redistribuye la ficha y los grupos de controles para tablet y pantallas estrechas."
-    ],
-    "functions": {}
-  },
-  "src/pages/Inspiration.jsx": {
-    "summary": "Permite generar, fijar, editar y guardar ideas de personajes.",
-    "details": [
-      "El guardado llama a onSave con el borrador. La selección de archivo crea una vista previa y este recorrido no pasa el File separado que requiere la subida remota."
-    ],
-    "functions": {
-      "Inspiration": "Gestiona borrador, historial, validación y guardado.",
-      "upload": "El guardado llama a onSave con el borrador. La selección de archivo crea una vista previa y este recorrido no pasa el File separado que requiere la subida remota.",
-      "handleSave": "El guardado llama a onSave con el borrador. La selección de archivo crea una vista previa y este recorrido no pasa el File separado que requiere la subida remota."
-    }
-  },
-  "src/pages/Inspiration.css": {
-    "summary": "Da formato al generador y sus campos editables.",
-    "details": [
-      "Adapta bloques y retratos al espacio de móvil y tablet."
-    ],
-    "functions": {}
-  },
-  "src/data/inspiration.js": {
-    "summary": "Catálogos narrativos y campos del generador.",
-    "details": [
-      "Incluye nombres, apellidos, orígenes, trasfondos, objetivos, secretos y etiquetas de inspirationFields."
-    ],
-    "functions": {}
   },
   "src/utils/generateCharacter.js": {
     "summary": "Genera fichas de fantasía con campos que se pueden conservar.",
@@ -610,10 +584,35 @@
       "readPortrait": "Lee y valida una imagen sin persistirla."
     }
   },
+  "src/components/publiccharacters/PublicCharacters.jsx": {
+    "summary": "Carga el catálogo público y enlaza al detalle correspondiente.",
+    "details": [
+      "Normaliza texto para búsqueda y clase, aplica orden y comunica carga, error y cantidad. Compara IDs con las fichas propias para elegir entre el detalle editable y la consulta pública. Usa miniaturas remotas y tarjetas sin controles interactivos internos."
+    ],
+    "functions": {
+      "PublicCharacters": "Carga y representa las tarjetas públicas.",
+      "normalizar": "Normaliza texto para búsqueda y clase, aplica orden y comunica carga, error y cantidad. Compara IDs con las fichas propias para elegir entre el detalle editable y la consulta pública. Usa miniaturas remotas y tarjetas sin controles interactivos internos."
+    }
+  },
   "tests/generateCharacter.test.js": {
     "summary": "Pruebas del generador completo y sus campos fijados.",
     "details": [
       "Comprueba validez de borradores, cambios al regenerar, conservación de campos y ausencia de mutaciones."
+    ],
+    "functions": {}
+  },
+  ".env.development": {
+    "summary": "Variable de entorno declarada para la dirección de la API.",
+    "details": [
+      "VITE_API_URL=http://localhost:8080/api.",
+      "El servicio actual utiliza /api relativo sin leer import.meta.env; la dirección efectiva de desarrollo la fija el proxy de Vite."
+    ],
+    "functions": {}
+  },
+  "documentacion/LEEME.md": {
+    "summary": "Guía de lectura, extracción y comprobación de la documentación.",
+    "details": [
+      "Explica el alcance del manual, los requisitos para ejecutar el frontend extraído y el estado de las herramientas de generación."
     ],
     "functions": {}
   },
@@ -654,11 +653,22 @@
       "prepararPersonaje": "Usa credenciales del mismo origen, distingue 401/403/404 y acepta 204 sin cuerpo. Convierte campos, atributos, visibilidad y categoría. Envía el retrato en FormData. Define URL de miniatura y un helper de detalle de imagen que la interfaz actual no utiliza."
     }
   },
-  "documentacion/LEEME.md": {
-    "summary": "Guía de lectura, extracción y comprobación de la documentación.",
-    "details": [
-      "Explica el alcance del manual, los requisitos para ejecutar el frontend extraído y el estado de las herramientas de generación."
-    ],
-    "functions": {}
+  "src/components/header/Header.css": {
+    "summary": "Define la presentación de la cabecera y su botón de cierre de sesión."
+  },
+  "src/pages/CreateCharacter.css": {
+    "summary": "Da estilo a los formularios de creación y edición, sus campos y la selección de retrato."
+  },
+  "src/pages/Home.css": {
+    "summary": "Define la portada, la presentación de las funciones y la cuadrícula de fichas recientes."
+  },
+  "src/pages/Privacy.css": {
+    "summary": "Define la presentación de Privacidad y uso y de sus secciones informativas."
+  },
+  "src/pages/Profile.css": {
+    "summary": "Estiliza la identidad, las estadísticas, las tarjetas de copias y los ajustes de Perfil."
+  },
+  "src/styles/UmbraTheme.css": {
+    "summary": "Aplica el lenguaje visual de UMBRA a la estructura y a componentes compartidos."
   }
 }

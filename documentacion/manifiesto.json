@@ -1,7 +1,7 @@
 {
   "date": "28/11/2026",
-  "source_files": 66,
-  "source_lines": 8313,
+  "source_files": 72,
+  "source_lines": 11415,
   "unit_tests": 17,
   "files": [
     {
@@ -18,33 +18,33 @@
     },
     {
       "path": "src/App.jsx",
-      "bytes": 10773,
-      "lines": 417,
-      "sha256": "22562efcb50f677727254e73afdbf3d2fb79ddbb8cbc18083a32ef26b90f013a"
+      "bytes": 10828,
+      "lines": 421,
+      "sha256": "ab95121eaa1e28d5854ad7bae3d5589f3fa53947212f80cd2f641d8ebcd9b7a6"
     },
     {
       "path": "src/pages/Home.jsx",
-      "bytes": 1253,
-      "lines": 21,
-      "sha256": "757cb1e048186f6b9ea7e76afa9f84aba37321c9e688593ea117bd6ca920f78b"
+      "bytes": 3800,
+      "lines": 134,
+      "sha256": "e43844551171fb42b7516f09b4548f2b120886762bb6e4f2b721e73ba0ccde62"
     },
     {
       "path": "src/pages/Library.jsx",
-      "bytes": 7143,
-      "lines": 264,
-      "sha256": "39f47bfe5d6e91411277350365e037ad9fa02d9505b4d7cf4dfc97930818ce6f"
+      "bytes": 8051,
+      "lines": 293,
+      "sha256": "346d195a7f51df1c971517d447b6dc8faddadf847e1a1443d431f9ea72cab083"
     },
     {
       "path": "src/pages/CreateCharacter.jsx",
-      "bytes": 8372,
-      "lines": 343,
-      "sha256": "4974b442c221ba7a3e5c4a91b6887789722853f35c0c3afa5b98b43615786148"
+      "bytes": 8404,
+      "lines": 344,
+      "sha256": "6c65880a13d366453b1c030a6f8c079c7e891070f2d14fea3b1cd3cedf245f3e"
     },
     {
       "path": "src/pages/Login.jsx",
-      "bytes": 4537,
-      "lines": 90,
-      "sha256": "e0ef2418b71b3f9a8c1dea1ff37fbf3ca769c49b46bb58250224b8d1868aec9c"
+      "bytes": 5075,
+      "lines": 117,
+      "sha256": "ffeaee5e82f0778a3eab75f8bc210373090abbec5215394db8110914d4b28d0a"
     },
     {
       "path": "src/pages/Auth.jsx",
@@ -54,9 +54,9 @@
     },
     {
       "path": "src/pages/Profile.jsx",
-      "bytes": 5811,
-      "lines": 242,
-      "sha256": "9e3334fbda69ceae23cb59ea9290fdb99b560da5ec1ab6c67aa645d051de764d"
+      "bytes": 10146,
+      "lines": 390,
+      "sha256": "048ed5328a7b16b07f8cbd0e7ec0e4d604c7dbb9ced0885e5e202011bb5349b3"
     },
     {
       "path": "src/pages/Accessibility.jsx",
@@ -66,15 +66,15 @@
     },
     {
       "path": "src/pages/Information.jsx",
-      "bytes": 4618,
-      "lines": 42,
-      "sha256": "14020471ebd48884aaaca32bdd96f79a56d7f9ac94f8d70b469f0319ba7bf6bb"
+      "bytes": 6791,
+      "lines": 144,
+      "sha256": "06856a52d06ab66c09b4f568ffe96f4b04d0dfd0b011f999e9ff3c2b9a8ad98f"
     },
     {
       "path": "src/components/header/Header.jsx",
-      "bytes": 2145,
-      "lines": 45,
-      "sha256": "bc63b3517248772123ab66ef9a73d28aa449b2c50fadd77cbf49182acf312fec"
+      "bytes": 4324,
+      "lines": 170,
+      "sha256": "efae1e29322d4c628165a77aa614bdffd15a829c1a6f9dcca9f41679d0094bec"
     },
     {
       "path": "src/components/bottomnavigation/BottomNavigation.jsx",
@@ -84,9 +84,9 @@
     },
     {
       "path": "src/components/hero/Hero.jsx",
-      "bytes": 616,
-      "lines": 13,
-      "sha256": "122bddc95a161c7f53e81d9faac748ef8533d6e2a76129a0705eb8c661a610c1"
+      "bytes": 2077,
+      "lines": 74,
+      "sha256": "3b7fff00fca0fbfadae54bae9ded35fb616606d1135f2130ba7bea264349e771"
     },
     {
       "path": "src/components/charactercard/CharacterCard.jsx",
@@ -204,9 +204,9 @@
     },
     {
       "path": "src/pages/Login.css",
-      "bytes": 4866,
-      "lines": 264,
-      "sha256": "8def9e7c8b68bbc8b48d53a7caf0901347cd91784d7c6f90a1f5b34825f01a67"
+      "bytes": 12446,
+      "lines": 614,
+      "sha256": "08a52fbd12b764207bd8af55f73c8f574006af0aabae5402e45af142bdd0930f"
     },
     {
       "path": "src/pages/Accessibility.css",
@@ -282,9 +282,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 22125,
-      "lines": 248,
-      "sha256": "824539739be63f1d9006490ef2667f2880f37dfa17c77fd531290a0adfbc98b2"
+      "bytes": 24305,
+      "lines": 271,
+      "sha256": "fbd4e52ce9fddb0ada1628a87c7d939d0a268ab0ecc02cef70a38d26dd23e271"
     },
     {
       "path": "LICENSE",
@@ -312,9 +312,9 @@
     },
     {
       "path": "src/pages/CharacterDetail.css",
-      "bytes": 3040,
-      "lines": 149,
-      "sha256": "98b0a7bc23af9e8726507c7051edf58948ecfd083e9bf439b181ab5ac88972d0"
+      "bytes": 6529,
+      "lines": 356,
+      "sha256": "89f6fc84a3d6baa07a71ce67fa31eb4b176ed7008f2e6b220f133f97a91afe0d"
     },
     {
       "path": "src/pages/CharacterDetail.jsx",
@@ -330,15 +330,15 @@
     },
     {
       "path": "src/pages/Inspiration.jsx",
-      "bytes": 17521,
-      "lines": 238,
-      "sha256": "b72e32270ba4fc67c979fbb1ceec610c4632e2b1a5c7412e72a250b02c4709e9"
+      "bytes": 18372,
+      "lines": 297,
+      "sha256": "14deb0fd1a4a2aef4931f6b14a1024f62e8233b71bc51fcb84a5d437d6a7fd46"
     },
     {
       "path": "src/pages/PublicCharacterDetail.jsx",
-      "bytes": 1894,
-      "lines": 81,
-      "sha256": "50ec0eb3473d6058c0dc348f80150bacf065a1182199b6e9b8c28280fe41b58e"
+      "bytes": 6052,
+      "lines": 199,
+      "sha256": "880e1dfabccad905af942ec77259a613748a5fddb656fbdd0f1f9bc8fd441508"
     },
     {
       "path": "src/services/api.js",
@@ -378,9 +378,9 @@
     },
     {
       "path": "documentacion/LEEME.md",
-      "bytes": 3218,
-      "lines": 44,
-      "sha256": "8045f8d30c30b2a709281fa7886a04ed85ff760fb2b6d9b4f7c64ce054201af5"
+      "bytes": 3506,
+      "lines": 52,
+      "sha256": "056193f0e15dcb942c0fe0874a0cdf273ae31dae5110e79ea3560e7145b6f6ca"
     },
     {
       "path": "scripts/convertir-fuentes.mjs",
@@ -399,6 +399,42 @@
       "bytes": 3542,
       "lines": 132,
       "sha256": "d3c33451e361af17a3fcdade426f0016bf3df8a5adc7d539438bac9c8d3928f0"
+    },
+    {
+      "path": "src/components/header/Header.css",
+      "bytes": 1417,
+      "lines": 74,
+      "sha256": "ecf46a5567d0f2afc0a50984373b4c0c5e926d4ae10d634cf784e1f7a51aa6e5"
+    },
+    {
+      "path": "src/pages/CreateCharacter.css",
+      "bytes": 8316,
+      "lines": 359,
+      "sha256": "de9f6d13d8092caadb48f6518612df8a669711c435a509251f09a628d5fbd811"
+    },
+    {
+      "path": "src/pages/Home.css",
+      "bytes": 6849,
+      "lines": 343,
+      "sha256": "f27ddc2a851291ace5946ca0f351b032f09bf4ad9e8738c41c962538201943d4"
+    },
+    {
+      "path": "src/pages/Privacy.css",
+      "bytes": 3397,
+      "lines": 177,
+      "sha256": "7e8ac8f33b96df6372ab547ca5acd040478ac25be61110da1d8290848fd5d5a2"
+    },
+    {
+      "path": "src/pages/Profile.css",
+      "bytes": 8108,
+      "lines": 386,
+      "sha256": "842eea3700d43bb6864edd622d2d31ddf3ad81a47237cfcbe3961e216117dcd7"
+    },
+    {
+      "path": "src/styles/UmbraTheme.css",
+      "bytes": 7965,
+      "lines": 388,
+      "sha256": "22ae6fbba54e8caaa5c4d1af610986265a4e38ec9df4104b329eaa05f74d3dc9"
     }
   ]
 }
