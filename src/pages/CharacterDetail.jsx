@@ -297,25 +297,26 @@ export default function CharacterDetail({
           Duplicar personaje
         </button>
 
-        {!confirmDelete && (
-          <button
-            ref={deleteButton}
-            className="text-button danger-button"
-            type="button"
-            disabled={pending}
-            onClick={() => {
-              setError('')
-              setConfirmDelete(true)
-            }}
-          >
-            Eliminar personaje
-          </button>
-        )}
+        <button
+          ref={deleteButton}
+          className="text-button danger-button"
+          type="button"
+          disabled={pending || confirmDelete}
+          aria-expanded={confirmDelete}
+          onClick={() => {
+            setError('')
+            setConfirmDelete(true)
+          }}
+        >
+          Eliminar personaje
+        </button>
       </div>
+
 
       {confirmDelete && (
         <section
-          className="character-delete-confirmation action-stack"
+          className="character-delete-confirmation"
+          role="group"
           aria-labelledby={confirmationTitle}
           onKeyDown={event => {
             if (event.key === 'Escape') {
@@ -324,37 +325,48 @@ export default function CharacterDetail({
             }
           }}
         >
+          <div className="delete-confirmation-icon" aria-hidden="true">
+            ⚠
+          </div>
+
           <h2 id={confirmationTitle}>
             ¿Eliminar a {character.name}?
           </h2>
 
-          <p>
-            El personaje se eliminará de MariaDB.
-            Esta acción no se puede deshacer.
+          <p className="delete-confirmation-description">
+            ¿Estás segura de que deseas eliminar este personaje
+            de tu biblioteca?
           </p>
 
-          <button
-            ref={cancelButton}
-            className="secondary-button"
-            type="button"
-            disabled={pending}
-            onClick={cancelarEliminacion}
-          >
-            Conservar personaje
-          </button>
+          <p className="delete-confirmation-warning">
+            Esta acción es permanente y no se puede deshacer.
+          </p>
 
-          <button
-            className="primary-button"
-            type="button"
-            disabled={pending}
-            onClick={eliminar}
-          >
-            {pending
-              ? 'Eliminando...'
-              : 'Eliminar definitivamente'}
-          </button>
+          <div className="delete-confirmation-actions">
+            <button
+              ref={cancelButton}
+              className="secondary-button"
+              type="button"
+              disabled={pending}
+              onClick={cancelarEliminacion}
+            >
+              Conservar personaje
+            </button>
+
+            <button
+              className="delete-confirmation-danger"
+              type="button"
+              disabled={pending}
+              onClick={eliminar}
+            >
+              {pending
+                ? 'Eliminando...'
+                : 'Eliminar definitivamente'}
+            </button>
+          </div>
         </section>
       )}
+
 
       {pending && (
         <p role="status" aria-live="polite">
