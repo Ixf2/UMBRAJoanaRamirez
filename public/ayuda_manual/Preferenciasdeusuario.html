@@ -1,0 +1,384 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="generator" content="HelpNDoc Personal Edition 10.9.0.492">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.ico"/>
+
+  <title>Preferencias de usuario</title>
+  <meta name="description" content="" /> 
+  <meta name="keywords" content="Perfil,Usuario,Cuenta,Correo electr&oacute;nico,Correo,Configuraci&oacute;n,Preferencias,Ajustes,Estad&iacute;sticas,Favoritos,Copia de seguridad,Exportar,Importar,JSON,Accesibilidad,Tema,Cerrar sesi&oacute;n">
+
+
+
+  
+  
+
+  <!-- Twitter Card data -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Preferencias de usuario">
+  <meta name="twitter:description" content="">
+
+  <!-- Open Graph data -->
+  <meta property="og:title" content="Preferencias de usuario" />
+  <meta property="og:type" content="article" />
+  <meta property="og:description" content="" />
+  <meta property="og:site_name" content="UMBRA - Centro de Ayuda" /> 
+
+  <!-- Bootstrap CSS -->
+  <link href="vendors/bootstrap-5.3.7/bootstrap.min.css" rel="stylesheet"/>
+  <link href="vendors/bootstrap-icons-1.13.1/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <!-- JsTree styles -->
+  <link href="vendors/jstree-3.3.17/themes/default/style.min.css" rel="stylesheet"/>
+
+  <!-- Hnd styles -->
+  <link href="css/layout.min.css" rel="stylesheet" />
+  <link href="css/effects.min.css" rel="stylesheet" />
+  <link href="css/theme-light-blue.min.css" rel="stylesheet" />
+  <link href="css/print.min.css" rel="stylesheet" media="print" />
+  <style type="text/css">nav { width: 350px} @media screen and (min-width:769px) { body.md-nav-expanded div#main { margin-left: 350px} body.md-nav-expanded header { padding-left: 364px} }</style>
+  <style type="text/css">.navigation #inline-toc { width: auto !important}</style>
+
+  <!-- Content style -->
+  <link href="css/hnd.content.css" rel="stylesheet" />
+
+  
+
+
+
+</head>
+
+<body class="md-nav-expanded">
+
+
+
+  
+
+  <div id="skip-link">
+    <a href="#main-content" class="element-invisible">Skip to main content</a>
+  </div>
+
+  <header class="headroom">
+    <button class="hnd-toggle btn btn-default">
+      <span class="visually-hidden">Toggle navigation</span>
+      <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>        
+    </button>
+    <h1>UMBRA - Centro de Ayuda</h1>
+    
+  </header>
+
+  <nav id="panel-left" class="md-nav-expanded" data-bs-theme="light">
+    <!-- Nav tabs -->
+    <ul class="tab-tabs nav nav-tabs" role="tablist">
+      <li id="nav-close" role="presentation"> 
+        <button class="hnd-toggle btn btn-default" aria-label="close">
+          <span class="bi bi-x" aria-hidden="true"></span>
+        </button>
+      </li>
+      
+	  
+        <li role="presentation" class="nav-item tab">
+            <a href="#contents" id="tab-contents" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#contents" aria-controls="contents" aria-selected="true">
+                <i class="bi bi-list-ul"></i>
+                Contents
+            </a>
+        </li>
+      
+        <li role="presentation" class="nav-item tab">
+            <a href="#index" id="tab-index" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#index" aria-controls="index" aria-selected="false">
+                <i class="bi bi-asterisk"></i>
+                Index
+            </a>
+        </li>
+      
+        <li role="presentation" class="nav-item tab">
+            <a href="#search" id="tab-search" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#search" aria-controls="search" aria-selected="false">
+                <i class="bi bi-search"></i>
+                Search
+            </a>
+        </li>
+      
+    </ul>  <!-- /Nav tabs -->
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+	  
+      <div role="tabpanel" class="tab-pane active" id="contents">
+        <div id="toc" class="tree-container unselectable"
+            data-url="_toc.json"
+            data-openlvl="1"
+        >
+            
+        </div>
+      </div>  <!-- /contents-->
+      
+      <div role="tabpanel" class="tab-pane" id="index">
+        <div id="keywords" class="tree-container unselectable"
+            data-url="_keywords.json"
+            data-openlvl="1"
+        >
+            
+        </div>
+      </div>  <!-- /index-->
+      
+      <div role="tabpanel" class="tab-pane" id="search">
+        <div class="search-content">
+          <div class="search-input">
+            <form id="search-form">
+              <div class="form-group">
+                <div class="input-group">
+                  <input type="text" class="form-control" id="input-search" name="input-search" placeholder="Search..." aria-label="Search..." />
+                  <span class="input-group-btn">
+                    <button class="btn btn-default" type="submit" aria-label="Search...">
+                      <span class="bi bi-search" aria-hidden="true"></span>
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </form>
+          </div>  <!-- /search-input -->
+          <div class="search-result">
+            <div id="search-info"></div>
+            <div class="tree-container unselectable" id="search-tree"></div>
+          </div>  <!-- /search-result -->
+        </div>  <!-- /search-content -->
+      </div>  <!-- /search-->
+      
+    </div>  <!-- /Tab panes -->
+
+  </nav>
+
+  <div id="main">
+
+    <article>
+        <div id="topic-content" class="container-fluid" 
+		  data-hnd-id="Preferenciasdeusuario"
+		  data-hnd-context="20"
+		  data-hnd-title="Preferencias de usuario"
+		>
+            
+                <div class="navigation">
+                    <ol class="breadcrumb">
+                        <li><a href="06Perfilyconfiguracion.html">06. Perfil y configuraci&oacute;n</a></li>
+                    </ol>
+                    <div class="nav-arrows">
+                        <div class="btn-group btn-group" role="group"><a class="btn btn-default" href="06Perfilyconfiguracion.html" title="06. Perfil y configuraci&oacute;n" role="button"><span class="bi bi-chevron-up" aria-hidden="true"></span></a><a class="btn btn-default" href="06Perfilyconfiguracion.html" title="06. Perfil y configuraci&oacute;n" role="button"><span class="bi bi-chevron-left" aria-hidden="true"></span></a><a class="btn btn-default" href="07Accesibilidad.html" title="07. Accesibilidad" role="button"><span class="bi bi-chevron-right" aria-hidden="true"></span></a></div>
+                    </div>
+                </div> 
+            
+
+            <a id="main-content"></a>
+
+            <h2>Preferencias de usuario</h2>
+
+            <div class="main-content">
+                
+<p class="rvps2"><span class="rvts13">Perfil y configuración de usuario</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA dispone de una sección de perfil desde la que los usuarios registrados pueden consultar la información de su cuenta, revisar las estadísticas de su biblioteca y acceder a distintas opciones de configuración.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">También permite realizar copias de seguridad de los personajes y cerrar la sesión de forma segura.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">¿Cómo acceder al perfil?</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Inicia sesión en UMBRA.</span></p>
+<p class="rvps2"><span class="rvts14">2. Localiza la opción </span><span class="rvts13">Perfil</span><span class="rvts14"> en el menú de navegación.</span></p>
+<p class="rvps2"><span class="rvts14">3. Selecciona </span><span class="rvts13">Perfil</span><span class="rvts14"> para acceder a la información de tu cuenta.</span></p>
+<p class="rvps2"><span class="rvts14">4. Consulta las diferentes secciones disponibles.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Ruta de acceso:</span><span class="rvts14"> Inicio → Perfil.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Información de la cuenta</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">En el apartado </span><span class="rvts13">Identidad del usuario</span><span class="rvts14"> se muestra:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">- </span><span class="rvts13">Nombre de usuario:</span><span class="rvts14"> nombre asociado a la cuenta.</span></p>
+<p class="rvps2"><span class="rvts14">- </span><span class="rvts13">Correo electrónico</span><span class="rvts14">: dirección utilizada durante el registro.</span></p>
+<p class="rvps2"><span class="rvts14">- </span><span class="rvts13">Estado de la cuenta</span><span class="rvts14">: indica que el usuario tiene una sesión activa en UMBRA.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Esta información permite identificar la cuenta con la que estás utilizando la aplicación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Estadísticas de la biblioteca</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">El apartado </span><span class="rvts13">Tus crónicas en números</span><span class="rvts14"> muestra un resumen de tus personajes.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Personajes</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Número total de personajes de tu biblioteca.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Favoritos</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Cantidad de personajes que has marcado como favoritos.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Privados</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Número de personajes propios configurados con visibilidad privada.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Públicos propios</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Número de personajes de tu biblioteca configurados como públicos.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Estas estadísticas permiten consultar rápidamente el estado de tu colección.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Acceder a la biblioteca</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Desde el perfil puedes seleccionar </span><span class="rvts13">Abrir mi biblioteca</span><span class="rvts14"> para acceder directamente a tus personajes.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Copias de seguridad</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA permite exportar e importar fichas mediante archivos JSON.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Exportar biblioteca</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Perfil</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Localiza el apartado </span><span class="rvts13">Copias de seguridad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Selecciona </span><span class="rvts13">Exportar biblioteca (JSON)</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">4. Guarda el archivo descargado en una ubicación segura.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">El archivo contiene los datos exportados de tus personajes y sus favoritos.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Importante:</span><span class="rvts14"> la exportación no incluye automáticamente las imágenes almacenadas en MariaDB.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Importar personajes</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Perfil → Copias de seguridad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Localiza el apartado </span><span class="rvts13">Importar personajes</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Pulsa </span><span class="rvts13">Seleccionar copia de seguridad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">4. Selecciona un archivo JSON de UMBRA.</span></p>
+<p class="rvps2"><span class="rvts14">5. Comprueba los datos de la ventana de confirmación.</span></p>
+<p class="rvps2"><span class="rvts14">6. Pulsa </span><span class="rvts13">Confirmar importación</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">7. Espera a que termine el proceso.</span></p>
+<p class="rvps2"><span class="rvts14">8. Revisa el resumen de personajes importados, omitidos y posibles incidencias.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Los personajes importados se añaden a tu biblioteca sin eliminar las fichas existentes.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">El archivo JSON no puede superar los 10 MB.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Ajustes y preferencias</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Desde el apartado </span><span class="rvts13">Ajustes y preferencias</span><span class="rvts14"> puedes acceder a las siguientes opciones:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Preferencias de accesibilidad</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Permite personalizar la visualización y el comportamiento de determinados elementos de la aplicación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Entre las opciones disponibles se encuentran:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">- Tamaño del texto.</span></p>
+<p class="rvps2"><span class="rvts14">- Contraste.</span></p>
+<p class="rvps2"><span class="rvts14">- Lectura en voz alta.</span></p>
+<p class="rvps2"><span class="rvts14">- Navegación mediante teclado.</span></p>
+<p class="rvps2"><span class="rvts14">- Tema visual.</span></p>
+<p class="rvps2"><span class="rvts14">- Tamaño de elementos.</span></p>
+<p class="rvps2"><span class="rvts14">- Color de acento.</span></p>
+<p class="rvps2"><span class="rvts14">- Reducción de movimiento.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Los ajustes se aplican y guardan automáticamente en el navegador.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Privacidad y uso</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Permite acceder a la información sobre privacidad y condiciones de utilización de UMBRA.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">¿Cómo cerrar sesión?</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Perfil</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Desplázate hasta el apartado inferior de la página.</span></p>
+<p class="rvps2"><span class="rvts14">3. Selecciona </span><span class="rvts13">Cerrar sesión</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">4. La aplicación finalizará tu sesión.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Después de cerrar sesión, será necesario volver a iniciar sesión para acceder a las funcionalidades protegidas de tu cuenta.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Problemas frecuentes</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">No aparecen mis personajes</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Comprueba que hayas iniciado sesión con la cuenta correcta y que la biblioteca haya cargado.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">No puedo importar una copia</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Verifica que el archivo sea un JSON válido de UMBRA y que su tamaño no supere los 10 MB.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">No aparecen las imágenes después de importar</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">La exportación JSON no incluye automáticamente las imágenes almacenadas en MariaDB.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">No encuentro los ajustes de apariencia</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Accede a </span><span class="rvts13">Perfil → Preferencias de accesibilidad → Personalización visual</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Los ajustes no aparecen en otro navegador</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Las preferencias de accesibilidad se guardan automáticamente en el navegador utilizado, por lo que pueden diferir entre navegadores.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Otros apartados relacionados</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">- Biblioteca → Consultar personajes.</span></p>
+<p class="rvps2"><span class="rvts14">- Privacidad → Personajes públicos y privados.</span></p>
+<p class="rvps2"><span class="rvts14">- Accesibilidad.</span></p>
+<p class="rvps2"><span class="rvts14">- Cuenta de usuario → Iniciar sesión.</span></p>
+<p class="rvps4" style="clear: both;"><span class="rvts11">Creado con el Personal Edition de HelpNDoc: </span><a class="rvts12" href="https://www.helpndoc.com/es/guias-paso-a-paso/c%C3%B3mo-convertir-un-archivo-de-ayuda-hlp-winhelp-en-un-archivo-de-ayuda-chm-html-help/">Actualice sin esfuerzo sus archivos de ayuda WinHelp HLP a CHM con HelpNDoc</a></p>
+
+            </div>
+            
+            <div id="topic_footer"><div id="topic_footer_content">Copyright &copy; &lt;Dates&gt; by &lt;Authors&gt;. All Rights Reserved.</div></div>
+        </div>  <!-- /#topic-content -->
+    </article>
+
+    <footer></footer>
+
+  </div>  <!-- /#main -->
+
+  <div class="mask" data-bs-toggle="sm-nav-expanded"></div>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="hndModal" tabindex="-1" role="dialog" aria-labelledby="hndModalLabel" data-bs-theme="light">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="hndModalLabel"></h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary modal-btn-close" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Splitter -->
+  <div id="hnd-splitter" style="left: 350px"></div>  
+
+  <!-- Scripts -->
+  <script src="vendors/jquery-3.7.1/jquery.min.js"></script>
+  <script src="vendors/bootstrap-5.3.7/bootstrap.bundle.min.js"></script>
+  <script src="vendors/markjs-8.11.1/jquery.mark.min.js"></script>
+  <script src="vendors/uri-1.19.11/uri.min.js"></script>
+  <script src="vendors/imageMapResizer-1.0.10/imageMapResizer.min.js"></script>
+  <script src="vendors/headroom-0.11.0/headroom.min.js"></script>
+  <script src="vendors/jstree-3.3.17/jstree.min.js"></script>  
+  <script src="vendors/interactjs-1.9.22/interact.min.js"></script>  
+
+  <!-- HelpNDoc scripts -->
+  <script src="_translations.js"></script>
+  <script src="js/hndsd.min.js"></script>
+  <script src="js/hndse.min.js"></script>
+  <script src="js/app.min.js"></script>
+
+  <!-- Init script -->
+  <script src="_topic_init.js"></script>
+
+
+
+</body>
+
+</html>
+

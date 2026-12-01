@@ -1,0 +1,408 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="generator" content="HelpNDoc Personal Edition 10.9.0.492">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.ico"/>
+
+  <title>07. Accesibilidad</title>
+  <meta name="description" content="" /> 
+  <meta name="keywords" content="Accesibilidad,Texto,Tama&ntilde;o de la letra,Contraste,Lectura en voz alta,Voz,Teclado,Tab,Foco,Tema,Modo oscuro,Color,Apariencia,Animaciones,Reducir movimiento,Restablecer,Personalizaci&oacute;n">
+
+
+
+  
+  
+
+  <!-- Twitter Card data -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="07. Accesibilidad">
+  <meta name="twitter:description" content="">
+
+  <!-- Open Graph data -->
+  <meta property="og:title" content="07. Accesibilidad" />
+  <meta property="og:type" content="article" />
+  <meta property="og:description" content="" />
+  <meta property="og:site_name" content="UMBRA - Centro de Ayuda" /> 
+
+  <!-- Bootstrap CSS -->
+  <link href="vendors/bootstrap-5.3.7/bootstrap.min.css" rel="stylesheet"/>
+  <link href="vendors/bootstrap-icons-1.13.1/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <!-- JsTree styles -->
+  <link href="vendors/jstree-3.3.17/themes/default/style.min.css" rel="stylesheet"/>
+
+  <!-- Hnd styles -->
+  <link href="css/layout.min.css" rel="stylesheet" />
+  <link href="css/effects.min.css" rel="stylesheet" />
+  <link href="css/theme-light-blue.min.css" rel="stylesheet" />
+  <link href="css/print.min.css" rel="stylesheet" media="print" />
+  <style type="text/css">nav { width: 350px} @media screen and (min-width:769px) { body.md-nav-expanded div#main { margin-left: 350px} body.md-nav-expanded header { padding-left: 364px} }</style>
+  <style type="text/css">.navigation #inline-toc { width: auto !important}</style>
+
+  <!-- Content style -->
+  <link href="css/hnd.content.css" rel="stylesheet" />
+
+  
+
+
+
+</head>
+
+<body class="md-nav-expanded">
+
+
+
+  
+
+  <div id="skip-link">
+    <a href="#main-content" class="element-invisible">Skip to main content</a>
+  </div>
+
+  <header class="headroom">
+    <button class="hnd-toggle btn btn-default">
+      <span class="visually-hidden">Toggle navigation</span>
+      <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>        
+    </button>
+    <h1>UMBRA - Centro de Ayuda</h1>
+    
+  </header>
+
+  <nav id="panel-left" class="md-nav-expanded" data-bs-theme="light">
+    <!-- Nav tabs -->
+    <ul class="tab-tabs nav nav-tabs" role="tablist">
+      <li id="nav-close" role="presentation"> 
+        <button class="hnd-toggle btn btn-default" aria-label="close">
+          <span class="bi bi-x" aria-hidden="true"></span>
+        </button>
+      </li>
+      
+	  
+        <li role="presentation" class="nav-item tab">
+            <a href="#contents" id="tab-contents" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#contents" aria-controls="contents" aria-selected="true">
+                <i class="bi bi-list-ul"></i>
+                Contents
+            </a>
+        </li>
+      
+        <li role="presentation" class="nav-item tab">
+            <a href="#index" id="tab-index" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#index" aria-controls="index" aria-selected="false">
+                <i class="bi bi-asterisk"></i>
+                Index
+            </a>
+        </li>
+      
+        <li role="presentation" class="nav-item tab">
+            <a href="#search" id="tab-search" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#search" aria-controls="search" aria-selected="false">
+                <i class="bi bi-search"></i>
+                Search
+            </a>
+        </li>
+      
+    </ul>  <!-- /Nav tabs -->
+
+    <!-- Tab panes -->
+    <div class="tab-content">
+	  
+      <div role="tabpanel" class="tab-pane active" id="contents">
+        <div id="toc" class="tree-container unselectable"
+            data-url="_toc.json"
+            data-openlvl="1"
+        >
+            
+        </div>
+      </div>  <!-- /contents-->
+      
+      <div role="tabpanel" class="tab-pane" id="index">
+        <div id="keywords" class="tree-container unselectable"
+            data-url="_keywords.json"
+            data-openlvl="1"
+        >
+            
+        </div>
+      </div>  <!-- /index-->
+      
+      <div role="tabpanel" class="tab-pane" id="search">
+        <div class="search-content">
+          <div class="search-input">
+            <form id="search-form">
+              <div class="form-group">
+                <div class="input-group">
+                  <input type="text" class="form-control" id="input-search" name="input-search" placeholder="Search..." aria-label="Search..." />
+                  <span class="input-group-btn">
+                    <button class="btn btn-default" type="submit" aria-label="Search...">
+                      <span class="bi bi-search" aria-hidden="true"></span>
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </form>
+          </div>  <!-- /search-input -->
+          <div class="search-result">
+            <div id="search-info"></div>
+            <div class="tree-container unselectable" id="search-tree"></div>
+          </div>  <!-- /search-result -->
+        </div>  <!-- /search-content -->
+      </div>  <!-- /search-->
+      
+    </div>  <!-- /Tab panes -->
+
+  </nav>
+
+  <div id="main">
+
+    <article>
+        <div id="topic-content" class="container-fluid" 
+		  data-hnd-id="07Accesibilidad"
+		  data-hnd-context="6"
+		  data-hnd-title="07. Accesibilidad"
+		>
+            
+                <div class="navigation">
+                    <ol class="breadcrumb">
+                        
+                    </ol>
+                    <div class="nav-arrows">
+                        <div class="btn-group btn-group" role="group"><a class="btn btn-default" href="Preferenciasdeusuario.html" title="Preferencias de usuario" role="button"><span class="bi bi-chevron-left" aria-hidden="true"></span></a><a class="btn btn-default" href="08Soluciondeproblemas.html" title="08. Soluci&oacute;n de problemas" role="button"><span class="bi bi-chevron-right" aria-hidden="true"></span></a></div>
+                    </div>
+                </div> 
+            
+
+            <a id="main-content"></a>
+
+            <h2>07. Accesibilidad</h2>
+
+            <div class="main-content">
+                
+<p class="rvps2"><span class="rvts13">Accesibilidad en UMBRA</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA dispone de herramientas de accesibilidad que permiten adaptar la interfaz web a las necesidades y preferencias de cada usuario.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Estas opciones facilitan la lectura, mejoran la identificación de los controles y permiten personalizar la apariencia de la aplicación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">¿Cómo acceder a la configuración de accesibilidad?</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Inicia sesión en UMBRA.</span></p>
+<p class="rvps2"><span class="rvts14">2. Accede a </span><span class="rvts13">Perfil</span><span class="rvts14"> desde el menú principal.</span></p>
+<p class="rvps2"><span class="rvts14">3. Localiza el apartado </span><span class="rvts13">Ajustes y preferencias</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">4. Selecciona </span><span class="rvts13">Preferencias de accesibilidad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">5. Elige la opción que deseas configurar.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Ruta de acceso:</span><span class="rvts14"> Inicio → Perfil → Preferencias de accesibilidad.</span></p>
+<p class="rvps2"><span class="rvts13"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Tamaño del texto</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA permite aumentar o reducir el tamaño del texto mostrado en la interfaz.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Para modificarlo:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Preferencias de accesibilidad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Selecciona </span><span class="rvts13">Tamaño del texto</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Utiliza el control deslizante o selecciona uno de los tamaños disponibles.</span></p>
+<p class="rvps2"><span class="rvts14">4. Observa los cambios en la vista previa.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Los cambios se aplican a las diferentes pantallas de la aplicación, incluidos formularios y fichas de personajes.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Contraste</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Los modos de contraste permiten mejorar la diferenciación entre textos, bordes y controles.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Para cambiar el contraste:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede al menú de accesibilidad.</span></p>
+<p class="rvps2"><span class="rvts14">2. Selecciona </span><span class="rvts13">Contraste</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Elige el modo que prefieras.</span></p>
+<p class="rvps2"><span class="rvts14">4. Consulta la vista previa para comprobar el resultado.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Las imágenes conservan sus colores originales.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Lectura en voz alta</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA incorpora una función de lectura en voz alta para escuchar determinados contenidos de las fichas de personajes.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Para utilizarla:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Preferencias de accesibilidad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Selecciona </span><span class="rvts13">Lectura</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Activa </span><span class="rvts13">Lectura en voz alta</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">4. Selecciona la velocidad de lectura que prefieras.</span></p>
+<p class="rvps2"><span class="rvts14">5. Abre una ficha de personaje.</span></p>
+<p class="rvps2"><span class="rvts14">6. Utiliza el botón correspondiente para escuchar su contenido.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Las velocidades disponibles son:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">- </span><span class="rvts13">Pausada:</span><span class="rvts14"> lectura más lenta.</span></p>
+<p class="rvps2"><span class="rvts14">- </span><span class="rvts13">Normal</span><span class="rvts14">: velocidad estándar.</span></p>
+<p class="rvps2"><span class="rvts14">- </span><span class="rvts13">Rápida</span><span class="rvts14">: lectura más acelerada.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">La voz utilizada depende de las opciones disponibles en el navegador y en el sistema operativo.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Anunciar cambios de pantalla</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA permite activar avisos que anuncian los cambios de pantalla durante la navegación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Para activar esta opción:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede al apartado </span><span class="rvts13">Lectura</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Localiza </span><span class="rvts13">Anunciar cambios de pantalla</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Activa el control correspondiente.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Esta funcionalidad puede facilitar la orientación durante el uso de tecnologías de asistencia.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Navegación mediante teclado</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA permite recorrer diferentes controles de su interfaz utilizando el teclado.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">En el apartado </span><span class="rvts13">Teclado</span><span class="rvts14"> puedes activar la opción </span><span class="rvts13">Reforzar el indicador de foco</span><span class="rvts14">, que facilita la identificación del elemento seleccionado.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Atajos principales</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">| Tecla | Acción |</span></p>
+<p class="rvps2"><span class="rvts14">|---|---|</span></p>
+<p class="rvps2"><span class="rvts14">| Tab | Avanzar al siguiente control. |</span></p>
+<p class="rvps2"><span class="rvts14">| Mayús + Tab | Retroceder al control anterior. |</span></p>
+<p class="rvps2"><span class="rvts14">| Enter | Activar un enlace o botón seleccionado. |</span></p>
+<p class="rvps2"><span class="rvts14">| Espacio | Activar determinados botones u opciones. |</span></p>
+<p class="rvps2"><span class="rvts14">| Flechas izquierda y derecha | Cambiar de opción en determinados controles y recorrer la barra de navegación inferior. |</span></p>
+<p class="rvps2"><span class="rvts14">| Inicio / Fin | Ir al primer o último enlace de la barra de navegación inferior. |</span></p>
+<p class="rvps2"><span class="rvts14">| Esc | Cerrar determinados menús o diálogos. |</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Al comenzar a navegar con el teclado también puede aparecer la opción </span><span class="rvts13">Saltar al contenido</span><span class="rvts14">, que permite acceder directamente al contenido principal.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Personalización visual</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">UMBRA permite modificar distintos aspectos de su apariencia.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Tema visual</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Selecciona uno de los temas disponibles para cambiar el aspecto general de la aplicación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Tamaño de elementos</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Permite ajustar el tamaño de determinados componentes de la interfaz.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Color de acento</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Permite seleccionar el color utilizado para destacar ciertos elementos visuales.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Reducir movimiento</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Esta opción permite reducir las transiciones y animaciones de la aplicación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Para utilizarla:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Personalización visual</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Localiza </span><span class="rvts13">Reducir movimiento</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Activa la opción.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Esta preferencia puede resultar útil para usuarios sensibles a determinadas animaciones.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">¿Cómo guardar las preferencias?</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Los cambios realizados en la configuración de accesibilidad se aplican y guardan automáticamente en el navegador.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">No es necesario pulsar un botón adicional para guardar cada modificación.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Restablecer la configuración</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Si deseas recuperar los valores predeterminados:</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">1. Accede a </span><span class="rvts13">Preferencias de accesibilidad</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">2. Localiza </span><span class="rvts13">Restablecer ajustes de este perfil</span><span class="rvts14">.</span></p>
+<p class="rvps2"><span class="rvts14">3. Pulsa el botón correspondiente.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">La aplicación recuperará la configuración inicial de accesibilidad.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Problemas frecuentes</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts15">El texto sigue siendo demasiado pequeño</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Comprueba que has seleccionado un tamaño superior en la configuración de texto.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts15">No escucho la lectura en voz alta</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Verifica que la función esté activada, que hayas pulsado el botón de lectura y que el navegador disponga de una voz compatible.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts15">No encuentro el indicador del teclado</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Activa la opción Reforzar el indicador de foco y utiliza la tecla Tab para desplazarte entre los controles.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts15">Los colores no cambian como esperaba</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Comprueba el modo de contraste seleccionado. Los ajustes de contraste pueden tener prioridad sobre el tema y el color de acento.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts15">No quiero ver animaciones</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">Activa la opción Reducir movimiento dentro de Personalización visual.</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts13">Otros apartados relacionados</span></p>
+<p class="rvps2"><span class="rvts14"><br/></span></p>
+<p class="rvps2"><span class="rvts14">- Perfil y configuración → Preferencias de usuario.</span></p>
+<p class="rvps2"><span class="rvts14">- Introducción → Navegación por la aplicación.</span></p>
+<p class="rvps2"><span class="rvts14">- Biblioteca → Consultar personajes.</span></p>
+<p class="rvps2"><span class="rvts14">- Solución de problemas.</span></p>
+<p class="rvps4" style="clear: both;"><span class="rvts11">Creado con el Personal Edition de HelpNDoc: </span><a class="rvts12" href="https://www.helpndoc.com/es/">Generador de documentación Qt Help de ayuda gratuito</a></p>
+
+            </div>
+            
+            <div id="topic_footer"><div id="topic_footer_content">Copyright &copy; &lt;Dates&gt; by &lt;Authors&gt;. All Rights Reserved.</div></div>
+        </div>  <!-- /#topic-content -->
+    </article>
+
+    <footer></footer>
+
+  </div>  <!-- /#main -->
+
+  <div class="mask" data-bs-toggle="sm-nav-expanded"></div>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="hndModal" tabindex="-1" role="dialog" aria-labelledby="hndModalLabel" data-bs-theme="light">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="hndModalLabel"></h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary modal-btn-close" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Splitter -->
+  <div id="hnd-splitter" style="left: 350px"></div>  
+
+  <!-- Scripts -->
+  <script src="vendors/jquery-3.7.1/jquery.min.js"></script>
+  <script src="vendors/bootstrap-5.3.7/bootstrap.bundle.min.js"></script>
+  <script src="vendors/markjs-8.11.1/jquery.mark.min.js"></script>
+  <script src="vendors/uri-1.19.11/uri.min.js"></script>
+  <script src="vendors/imageMapResizer-1.0.10/imageMapResizer.min.js"></script>
+  <script src="vendors/headroom-0.11.0/headroom.min.js"></script>
+  <script src="vendors/jstree-3.3.17/jstree.min.js"></script>  
+  <script src="vendors/interactjs-1.9.22/interact.min.js"></script>  
+
+  <!-- HelpNDoc scripts -->
+  <script src="_translations.js"></script>
+  <script src="js/hndsd.min.js"></script>
+  <script src="js/hndse.min.js"></script>
+  <script src="js/app.min.js"></script>
+
+  <!-- Init script -->
+  <script src="_topic_init.js"></script>
+
+
+
+</body>
+
+</html>
+

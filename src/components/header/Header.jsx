@@ -160,7 +160,7 @@ export default function Header({
                 item.path === '/ayuda.html' ? (
                   <a
                     key={item.path}
-                    href="/ayuda.html"
+                    href="/ayuda_manual/index.html"
                     className="header-menu-link"
                     onClick={() => setMenuOpen(false)}
                   >
